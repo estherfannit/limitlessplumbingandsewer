@@ -1,0 +1,18 @@
+:root{color-scheme:dark}
+body{margin:0;background:#0C0F0D;color:#F2F5F1;font:17px/1.6 Inter,system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:48px 24px 80px}
+.lg{height:64px;width:auto;margin-bottom:36px}
+h1{font:850 clamp(40px,5vw,64px)/1.02 Archivo,sans-serif;font-stretch:80%;margin:0 0 14px}
+.lead{color:#B3BCB4;max-width:680px;margin:0 0 40px;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px}
+.tile{display:flex;flex-direction:column;border:1px solid #273029;border-radius:16px;overflow:hidden;background:#161C17;color:#F2F5F1;text-decoration:none;transition:border-color .2s,transform .25s}
+.tile:hover{border-color:#4CA751;transform:translateY(-3px)}
+.shot{display:block;aspect-ratio:16/10;overflow:hidden;border-bottom:1px solid #273029}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s}
+.tile:hover .shot img{transform:scale(1.03)}
+.in{display:flex;flex-direction:column;gap:6px;padding:22px 24px 24px}
+.no{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7ACB7F}
+.in b{font:800 28px/1.1 Archivo,sans-serif;font-stretch:85%}
+.in span{color:#B3BCB4}
+.in .go{color:#7ACB7F;font-weight:600;margin-top:6px}
+.fine{color:#8D978F;font-size:14px;margin-top:36px}

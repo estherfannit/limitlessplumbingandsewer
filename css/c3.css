@@ -1,0 +1,37 @@
+/* Concept 3 · Plain and local (light) */
+:root{color-scheme:light;--bg:#FFFFFF;--bg2:#F3F6F2;--panel:#F7F9F6;--line:#DCE3DB;--ink:#0E120F;--mute:#4A564C;--dim:#68736A;--gl:#1A8746;--hf:"Space Grotesk",Inter,sans-serif;--r:20px;--br:999px}
+h1,h2{letter-spacing:-.03em;font-weight:700}
+h3{font-weight:600;letter-spacing:-.01em}
+.btn.pri:hover{background:#5DBA62}
+.btn.alt{border-color:#C9D2C8}
+.top{background:#0C0F0D;border-bottom:0;color:#fff;--ink:#F2F5F1;--line:#2A322B;--bg:#0C0F0D;--gl:#7ACB7F}
+.top .nav a{color:#F2F5F1}.menu summary{color:#F2F5F1}
+mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--g) 55%,transparent) 58%);color:inherit;padding:0 .05em}
+.hero{padding:clamp(48px,6vw,88px) 0 0}
+.hcols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:32px 56px;align-items:end;margin-bottom:44px}
+.hcols .lead{margin-bottom:26px}
+@media(max-width:860px){.hcols{grid-template-columns:minmax(0,1fr)}}
+.hph{border-radius:var(--r);overflow:hidden;aspect-ratio:21/8}
+.hph img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+@media(max-width:700px){.hph{aspect-ratio:4/3}}
+.trust{background:none;border:0;padding-top:28px}
+.trust ul{justify-content:flex-start;gap:8px}
+.trust li{padding:8px 14px;border-radius:999px;background:var(--bg2);font-size:14px}
+.trust li::before{background:var(--g)}
+.sec.eq{background:#0C0F0D;color:#F2F5F1;--bg:#0C0F0D;--panel:#161C17;--line:#273029;--ink:#F2F5F1;--mute:#B3BCB4;--dim:#8D978F;--gl:#7ACB7F}
+.sec.how,.sec.reviews,.sec.faqs,.sec.story{background:var(--bg2)}
+.picker{background:#fff;box-shadow:0 10px 40px rgba(14,18,15,.06)}
+.card{background:#fff;box-shadow:0 1px 0 var(--line)}
+.card:hover{box-shadow:0 14px 34px rgba(14,18,15,.08)}
+.card.ug{background:#0C0F0D;color:#F2F5F1;border-color:#0C0F0D}.card.ug .p{color:#B3BCB4}.card.ug .k,.card.ug .go{color:#7ACB7F}
+.rev{background:#fff}
+.chips a.home{color:#06140A}
+.map{background:var(--bg2)}
+.map .pt.home,.map .pt.on{stroke:#fff}
+.phero{background:var(--bg2)}
+.contact{background:#0C0F0D;color:#F2F5F1;--bg:#0C0F0D;--bg2:#121713;--panel:#161C17;--line:#273029;--ink:#F2F5F1;--mute:#B3BCB4;--dim:#8D978F;--gl:#7ACB7F}
+.foot{--ink:#F2F5F1;--mute:#B3BCB4;--dim:#8D978F;--line:#273029}
+.callbar{background:#fff}
+.now{background:#fff}
+.tile{background:#fff}
+.nav{justify-content:center}

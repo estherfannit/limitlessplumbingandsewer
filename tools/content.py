@@ -1,0 +1,180 @@
+# Content model for all four concepts. Copy follows Brand Voice Guide v3:
+# lead with the symptom, say what it usually means, end with the phone number.
+PHONE = '(425) 870-2946'; TEL = 'tel:4258702946'; SMS = 'sms:4258702946'
+EMAIL = 'info@go-limitless.net'
+NAME = 'Limitless Plumbing and Sewer'
+YEAR = 2026
+LICENSE = 'LIMITPS810CL'
+
+TRUST = ['Open 24/7', 'The owner answers', 'Family-owned since 2017', 'Licensed and insured', 'Our own excavators and vac truck']
+
+FLEET = [(3, 'Excavators'), (1, 'Vac truck'), (4, 'Service trucks'), (2, 'Dump trucks')]
+
+STEPS = [('Call', 'Day or night. Brandon picks up.'),
+         ('Camera', 'We look inside the line before anyone digs.'),
+         ('Plain answer', 'What’s wrong and what it costs, in person.'),
+         ('We fix it', 'Our crew, our machines.')]
+
+# Homepage symptom picker: tab label, what it usually means, what to do now, service slug
+PICKER = [
+    ('Sewage backing up', 'Sewage coming back up the lowest drain in the house',
+     'Almost always the main sewer line. It’s blocked, cracked or full of roots.',
+     'Stop running water and call us. We’ll camera the line and find it.', 'sewer-repair'),
+    ('Wet spot in the yard', 'A wet spot in the yard that won’t dry',
+     'Often a leak in the water line between the meter and the house. A jump in the water bill is another sign.',
+     'Check the meter with every tap off. If it still moves, call us.', 'water-line-repair'),
+    ('Slow or clogged drain', 'A drain that keeps clogging',
+     'Grease, roots or buildup in the pipe. Hydro jetting is how we clear it.',
+     'Skip the store-bought drain cleaner. Call and we’ll clear it.', 'drain-clearing'),
+    ('Septic smell', 'Septic smell or a soggy drainfield',
+     'Could be a broken baffle, a blocked line or the field itself.',
+     'Keep water use low and call us before it backs up.', 'septic-repair'),
+    ('Water by the foundation', 'Water pooling against the house',
+     'The yard is draining toward the house. It needs drainage or regrading.',
+     'Call Limitless Underground Solutions. We bring the excavator.', 'excavation-drainage'),
+]
+
+SERVICES = [
+ dict(slug='sewer-repair', name='Sewer line repair and replacement', short='Sewer line repair',
+      card='Sewage backing up or every drain slow at once.',
+      title='Sewer Line Repair and Replacement in Snohomish County, WA',
+      h1='Sewer Line Repair and Replacement in Snohomish County',
+      sub='Sewage backing up, or every drain slow at once? That’s almost always the main sewer line. We camera it, find the problem and fix it with our own excavators.',
+      img='trench-pipe.jpg', alt='New green sewer pipe laid in an open trench beside a house',
+      signs=['Sewage coming up the lowest drain', 'Every drain slow at the same time', 'Gurgling when you run water', 'A sewage smell or soggy patch in the yard', 'Roots cleared out before, and they came back'],
+      fix=[('Camera the line', 'We run a camera down the pipe to see where the problem is and how deep.'),
+           ('Show you', 'You see the footage. You get a plain explanation and an estimate, in person.'),
+           ('Dig and repair', 'We dig with our own excavator, fix or replace the pipe, and backfill.')],
+      faq=[('What makes a sewer line fail?', 'Roots, old clay or concrete pipe that has cracked, and pipe that has sagged so waste sits in a low spot.'),
+           ('Do you have to dig up the whole yard?', 'We dig where the camera shows the problem. Sometimes that’s one hole, sometimes the whole run. You’ll know before we start.'),
+           ('Can you come out at night?', 'Yes. We’re open 24/7 and Brandon answers the phone.'),
+           ('Do you offer financing?', 'Yes, through Housecall Pro. Ask when you call, or see the financing page.')],
+      post='sewer-camera-signs'),
+ dict(slug='water-line-repair', name='Water line repair and replacement', short='Water line repair',
+      card='A wet spot in the yard or a water bill that jumped.',
+      title='Water Line Repair and Replacement in Snohomish County, WA',
+      h1='Water Line Repair and Replacement in Snohomish County',
+      sub='A wet spot in the yard that won’t dry, low pressure, or a water bill that jumped? The line from the meter to the house may be leaking. We find the leak and fix it.',
+      img='trench-excavator.jpg', alt='Limitless excavator digging a trench for a water line',
+      signs=['A wet or green spot in the yard', 'A higher water bill with no new use', 'Low water pressure in the house', 'The meter moves with every tap off'],
+      fix=[('Find the leak', 'We check the meter and trace the line to the leak.'),
+           ('Explain', 'Repair one spot or replace the line. You get a plain answer and an estimate, in person.'),
+           ('Dig and replace', 'We dig, repair or replace the line, and backfill.')],
+      faq=[('Whose job is the water line?', 'In most places the line from the meter to the house is the homeowner’s. The meter side belongs to the water district.'),
+           ('How long will the water be off?', 'We’ll tell you before we start, once we’ve seen the line.'),
+           ('Can you come out at night?', 'Yes. If water is running where it shouldn’t, call any time.'),
+           ('Do you offer financing?', 'Yes, through Housecall Pro. Ask when you call, or see the financing page.')],
+      post='water-line-leak-check'),
+ dict(slug='drain-clearing', name='Drain clearing and hydro jetting', short='Drain clearing',
+      card='A drain that keeps clogging or backing up.',
+      title='Drain Clearing and Hydro Jetting in Snohomish County, WA',
+      h1='Drain Clearing and Hydro Jetting in Snohomish County',
+      sub='A drain that keeps clogging? We clear it. Hydro jetting is drain clearing with high-pressure water. It scours roots and grease off the pipe walls.',
+      img='vactruck.jpg', alt='Limitless vac truck and crew member at a job',
+      signs=['The same drain clogs again and again', 'Water backing up in a floor drain', 'Gurgling or slow draining', 'Grease or roots found the last time'],
+      fix=[('Find the clog', 'We open the cleanout and run a camera if we need to.'),
+           ('Jet the line', 'High-pressure water cuts through roots, grease and buildup.'),
+           ('Look again', 'We camera the line after to check it’s clear and not damaged.')],
+      faq=[('Is hydro jetting the same as drain clearing?', 'Yes. Hydro jetting is one way we clear drains. It uses water instead of a cable, so it cleans the whole pipe wall.'),
+           ('Will jetting hurt my pipes?', 'We camera first. If the pipe is broken, we tell you before we jet.'),
+           ('Can you come out at night?', 'Yes. We’re open 24/7.'),
+           ('Do you offer financing?', 'Yes, through Housecall Pro. Ask when you call.')],
+      post='hydro-jetting-drain-clearing'),
+ dict(slug='septic-repair', name='Septic repair', short='Septic repair',
+      card='A septic smell or a soggy drainfield.',
+      title='Septic Repair in Snohomish County, WA',
+      h1='Septic Repair in Snohomish County',
+      sub='A septic smell, a soggy drainfield, or drains backing up on a septic system? We repair baffles, lines and tanks.',
+      img='septic-tank.jpg', alt='Open septic tank during a repair',
+      signs=['A sewage smell near the tank or field', 'Soggy ground over the drainfield', 'Drains slow on a septic system', 'Sewage backing up into the house'],
+      fix=[('Find it', 'We open the tank and check the baffles and lines.'),
+           ('Explain', 'A plain answer and an estimate, in person.'),
+           ('Repair', 'We fix the baffle, line or tank.')],
+      faq=[('What’s a baffle?', 'The fitting inside the tank that keeps solids from flowing into the drainfield. When it breaks, the field can clog.'),
+           ('Can you come out at night?', 'Yes. We’re open 24/7.'),
+           ('Do you offer financing?', 'Yes, through Housecall Pro.')],
+      post='sewer-camera-signs'),
+ dict(slug='main-line-drains', name='Main line clogs and backups', short='Main line clogs',
+      card='More than one drain backing up at once.',
+      title='Main Line Clogs and Backups in Snohomish County, WA',
+      h1='Main Line Clogs and Backups in Snohomish County',
+      sub='Water coming up a floor drain, or more than one drain backing up at once? That’s usually a clog in the main line. We clear it and camera it.',
+      img='sewer-dig.jpg', alt='Excavated sewer main line',
+      signs=['More than one drain backs up at once', 'Water in a floor drain or cleanout', 'Gurgling from other drains'],
+      fix=[('Clear it', 'We clear the main line from the cleanout.'),
+           ('Camera it', 'We look for roots, cracks or a sag.'),
+           ('Fix the cause', 'If the pipe is damaged, we explain the repair.')],
+      faq=[('Can you come out at night?', 'Yes. We’re open 24/7.'), ('Do you offer financing?', 'Yes, through Housecall Pro.')],
+      post='hydro-jetting-drain-clearing'),
+ dict(slug='excavation-drainage', name='Excavation and drainage', short='Excavation and drainage', underground=True,
+      card='Water pooling by the house or a yard that stays soggy.',
+      title='Excavation and Drainage in Snohomish County | Limitless Underground Solutions',
+      h1='Excavation and Drainage in Snohomish County',
+      sub='Water pooling against the foundation, or a yard that never dries? Limitless Underground Solutions does the digging: drainage, regrading, trenching and hydro vac.',
+      img='regrade.jpg', alt='Regraded yard after a drainage job',
+      signs=['Water pooling against the foundation', 'A yard that stays soggy', 'Downspouts with nowhere to drain', 'A trench or utility dig you need done'],
+      fix=[('Walk the site', 'We look at where the water comes from and where it should go.'),
+           ('Explain', 'A plain plan and an estimate, in person.'),
+           ('Dig', 'Our excavators, our dump trucks, our crew.')],
+      faq=[('Is Limitless Underground Solutions the same company?', 'Yes. It’s our excavation and drainage side. Same crew, same phone number.'),
+           ('Do you do hydro vac and locates?', 'Yes. Ask when you call.'),
+           ('Do you offer financing?', 'Yes, through Housecall Pro.')],
+      post='water-line-leak-check'),
+]
+SV = {s['slug']: s for s in SERVICES}
+
+CITIES = [
+ dict(slug='snohomish', name='Snohomish', home=True, miles=0,
+      dist='Our shop is at 402 Pearl St, right here in town.',
+      local='Snohomish is home. Many older houses near downtown still run on their original sewer lines, and roots find their way in.'),
+ dict(slug='monroe', name='Monroe', miles=9,
+      dist='About 9 miles from our Snohomish shop.',
+      local='We do a lot of sewer main work in Monroe. From November to March we get more backup calls here, when the ground is wet.'),
+ dict(slug='everett', name='Everett', miles=9,
+      dist='About 9 miles from our Snohomish shop.',
+      local='Everett has plenty of older neighborhoods. Old sewer pipe cracks and lets roots in, and that shows up as slow drains and backups.'),
+ dict(slug='lynnwood', name='Lynnwood', miles=16,
+      dist='About 16 miles from our Snohomish shop.',
+      local='Wet-season backups from November to March are the most common call we get from south county. We’re open 24/7, so call when it happens.'),
+]
+CT = {c['slug']: c for c in CITIES}
+OTHER_CITIES = ['Lake Stevens', 'Marysville', 'Mill Creek', 'Granite Falls', 'Bothell', 'Edmonds']
+GEO = {'Snohomish': (-122.098, 47.913), 'Everett': (-122.202, 47.979), 'Lake Stevens': (-122.064, 48.015), 'Monroe': (-121.971, 47.855),
+       'Marysville': (-122.177, 48.052), 'Mill Creek': (-122.204, 47.860), 'Lynnwood': (-122.315, 47.821), 'Granite Falls': (-121.968, 48.084),
+       'Bothell': (-122.205, 47.762), 'Edmonds': (-122.377, 47.811)}
+
+# Reviews from the current website. Confirm with Brandon before launch.
+REVIEWS = [
+ ('Thank you, Brandon, for responding to my call for help and repairing the baffle for my septic tank so quickly! Very prompt, knowledgeable, friendly service!', 'Vicki P.', 'Septic repair'),
+ ('Other plumbers didn’t respond as they thought the job was too small or were too busy… [Limitless] wasn’t afraid to squeeze me into their schedule. Great service and friendly too!', 'Jeremy R.', 'Small job'),
+ ('Professional, honest, and reliable!', 'Jennifer W.', ''),
+]
+
+POSTS = [
+ dict(slug='sewer-camera-signs', title='5 signs your sewer line needs a camera inspection', date='Dec 2, 2026', img='sewer-dig.jpg',
+      service='sewer-repair', read='3 min read',
+      dek='Slow drains all over the house are trying to tell you something. Here’s what to watch for.',
+      body=[('p', 'A sewer camera shows what’s going on inside the pipe before anyone digs. These are the signs that it’s time to look.'),
+            ('h2', '1. More than one drain is slow'), ('p', 'One slow drain is usually a local clog. When the whole house is slow, the problem is in the main line.'),
+            ('h2', '2. Sewage comes up the lowest drain'), ('p', 'Waste takes the easiest way out. If the main line is blocked, it comes back up the lowest drain in the house first.'),
+            ('h2', '3. Gurgling'), ('p', 'Air pushed back through the pipes makes drains gurgle. It often means the line is partly blocked.'),
+            ('h2', '4. A soggy or smelly spot in the yard'), ('p', 'A cracked sewer line leaks into the soil. You may see a green patch or smell sewage over the line.'),
+            ('h2', '5. Roots came back'), ('p', 'If roots were cleared once, they found a crack or a joint. They’ll be back. The camera shows where.'),
+            ('h2', 'What happens next'), ('p', 'We run the camera from the cleanout, show you the footage and explain what we see. If it needs a repair, you get an estimate in person.')]),
+ dict(slug='hydro-jetting-drain-clearing', title='Is hydro jetting the same as drain clearing?', date='Nov 18, 2026', img='vactruck.jpg',
+      service='drain-clearing', read='2 min read',
+      dek='Short answer: yes. Hydro jetting is one way to clear a drain.',
+      body=[('p', 'People ask us this a lot. Hydro jetting is drain clearing. It uses high-pressure water instead of a metal cable.'),
+            ('h2', 'Why use water?'), ('p', 'A cable punches a hole through a clog. Water scours the whole pipe wall, so grease, scale and roots come out with it.'),
+            ('h2', 'Is it safe for my pipes?'), ('p', 'We camera the line first. If the pipe is broken or badly cracked, we tell you before we jet.'),
+            ('h2', 'When does it make sense?'), ('p', 'When the same drain keeps clogging, when roots are in the line, or when grease has built up over years.')]),
+ dict(slug='water-line-leak-check', title='Wet spot in the yard? How to check for a water line leak', date='Nov 4, 2026', img='trench-excavator.jpg',
+      service='water-line-repair', read='3 min read',
+      dek='A two-minute meter check tells you if water is leaking before it reaches the house.',
+      body=[('p', 'A wet spot that won’t dry, or a water bill that jumped, can mean the line from the meter to the house is leaking. Here’s how to check.'),
+            ('h2', '1. Turn off every tap'), ('p', 'Inside and out. Make sure nothing is running, including the irrigation.'),
+            ('h2', '2. Find the meter'), ('p', 'It’s usually in a box near the street. Lift the lid and find the small dial or triangle on the face.'),
+            ('h2', '3. Watch it for two minutes'), ('p', 'If the dial moves with everything off, water is leaking somewhere.'),
+            ('h2', 'Call us next'), ('p', 'We trace the line, find the leak and tell you whether it’s a repair or a new line.')]),
+]
+PT = {p['slug']: p for p in POSTS}
