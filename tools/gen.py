@@ -9,16 +9,13 @@ ARROW = '<svg class="ar" aria-hidden="true" viewBox="0 0 24 24" fill="none" stro
 NOWRAP = f'<span class="nw">{PHONE}</span>'
 
 CON = {
- 1: dict(name='Night crew', tone='Dark', blurb='Dark and calm. A full-width job photo behind the headline and the logo green on buttons only.',
-         h1='Sewage backing up into the house? We’re up 24/7.',
-         sub='Sewer, water line and drain repair in Snohomish County. Family-owned, with our own excavators and vac truck.'),
- 2: dict(name='Editorial', tone='Dark', blurb='Oversized type, rounded photo cards, pill tags and a moving ticker. An agency-style layout.',
+ 1: dict(name='Editorial', tone='Dark', blurb='Oversized type, rounded photo cards, pill tags and a moving ticker. An agency-style layout.',
          h1='Sewer backing up? We pick up. 24/7.',
          sub='A family-owned sewer, water line and drain crew from Snohomish. We bring our own excavators and vac truck.'),
- 3: dict(name='Plain and local', tone='Light', blurb='White pages, rounded buttons, a black header and the headline picked out in green.',
-         h1='Drains backing up? <mark>We’re up 24/7.</mark>',
-         sub='Family-owned sewer, water line and drain repair in Snohomish County. Call and Brandon, the owner, picks up.'),
- 4: dict(name='Pipeline', tone='Dark', blurb='A green pipe runs down every page and branches into each section.',
+ 2: dict(name='Plain and local', tone='Light', blurb='White pages, a black header, a clean split hero and every service one click from the top.',
+         h1='Sewer, Water Line and Drain Repair in Snohomish County',
+         sub='Sewage backing up, a leaking water line or a drain that won’t clear. We fix it with our own excavators and vac truck, and Brandon, the owner, answers 24/7.'),
+ 3: dict(name='Pipeline', tone='Dark', blurb='A green pipe runs down every page and branches into each section.',
          h1='Sewer or water line trouble? We’re up 24/7.',
          sub='Family-owned sewer, water line and drain repair in Snohomish County, with our own excavators and vac truck.'),
 }
@@ -117,7 +114,7 @@ class Page:
         return '<section class="trust" aria-label="Why people call us"><ul class="wrap">' + ''.join(f'<li>{t}</li>' for t in TRUST) + '</ul></section>\n'
 
     def marquee(self):
-        if self.n != 2: return ''
+        if self.n != 1: return ''
         items = ''.join(f'<span>{s["short"]}</span><i aria-hidden="true">✦</i>' for s in SERVICES) + '<span>Open 24/7</span><i aria-hidden="true">✦</i>'
         return f'<div class="marq" aria-hidden="true"><div class="mq">{items}{items}</div></div>\n'
 
@@ -207,20 +204,17 @@ class Page:
     def hero(self):
         c = self.c
         if self.n == 1:
-            return f'''<section class="hero"><img src="../img/vactruck.jpg" alt="Limitless vac truck and a crew member at a sewer dig" fetchpriority="high"><div class="wrap">
-<h1 class="rv">{c["h1"]}</h1><p class="lead rv" style="--d:1">{c["sub"]}</p><div class="rv" style="--d:2">{btns()}</div></div></section>
-'''
-        if self.n == 2:
             return f'''<section class="hero"><div class="hbox">
 <img src="../img/trench-excavator.jpg" alt="Limitless excavator digging a sewer line trench beside a house" fetchpriority="high">
 <div class="hin"><h1 class="rv">{c["h1"]}</h1><p class="lead rv" style="--d:1">{c["sub"]}</p><div class="rv" style="--d:2">{btns()}</div></div>
-<aside class="hav rv" style="--d:3"><img src="../img/brandon.jpg" alt="" width="56" height="56"><span><b>Brandon answers</b><small>Day or night, 24/7</small></span></aside>
 </div></section>
 '''
-        if self.n == 3:
+        if self.n == 2:
+            opts = ''.join(f'<li><a href="{x["slug"]}.html"><b>{x["short"]}</b><span>{x["card"]}</span>{ARROW}</a></li>' for x in SERVICES if x['slug'] != 'main-line-drains')
             return f'''<section class="hero"><div class="wrap">
-<div class="hcols"><h1 class="rv">{c["h1"]}</h1><div class="rv" style="--d:1"><p class="lead">{c["sub"]}</p>{btns()}</div></div>
-<div class="hph rv" style="--d:2"><img src="../img/excavators.jpg" alt="Two Limitless Plumbing and Sewer excavators parked at a house" fetchpriority="high"></div>
+<div class="hgrid"><div class="htext"><h1 class="rv">{c["h1"]}</h1><p class="lead rv" style="--d:1">{c["sub"]}</p><div class="rv" style="--d:2">{btns()}</div></div>
+<div class="hph rv" style="--d:1"><img src="../img/excavators.jpg" alt="Two Limitless Plumbing and Sewer excavators parked at a house" fetchpriority="high"></div></div>
+<nav class="hopts rv" style="--d:3" aria-label="Services"><ul>{opts}</ul></nav>
 </div></section>
 '''
         return f'''<section class="hero"><img src="../img/trench-pipe.jpg" alt="New green sewer pipe laid in a trench beside a house" fetchpriority="high"><i class="pdrop" aria-hidden="true"></i><div class="wrap">
@@ -234,7 +228,6 @@ class Page:
                   "openingHours": "Mo-Su 00:00-23:59", "foundingDate": "2017",
                   "areaServed": [c['name'] + ', WA' for c in CITIES] + [n + ', WA' for n in OTHER_CITIES]}
         eq_photos = '<div class="eqph"><div class="ph rv"><img src="../img/excavators.jpg" alt="Two Limitless excavators" loading="lazy"></div><div class="ph rv" style="--d:1"><img src="../img/vactruck.jpg" alt="Limitless vac truck at a job" loading="lazy"></div></div>'
-        if self.n == 1: eq_photos = eq_photos.replace('vactruck.jpg', 'trench-excavator.jpg').replace('Limitless vac truck at a job', 'Limitless excavator at a sewer trench')
         mid = self.trust() + \
             self.sec(self.sh('What’s going on?', 'Pick the one that sounds like your place.', ('services.html', 'All services'), 'Start here') + self.picker(), 'pick') + \
             self.sec(self.sh('We own the machines.', 'Three excavators, a vac truck and our own trucks. We never wait on a rental yard to start your job.', None, 'Equipment') + self.counts() + eq_photos, 'eq') + \
@@ -245,7 +238,7 @@ class Page:
             self.sec(self.sh('What customers say', None, None, 'Reviews') + self.reviews(), 'reviews') + \
             self.sec(self.sh('From the blog', 'Short answers to what people ask us on the phone.', ('blog.html', 'All posts'), 'Blog') + self.post_cards(), 'blog') + \
             self.sec(self.sh('Where we work', 'Out of our shop at 402 Pearl St, Snohomish. All of Snohomish County and north King County.', ('areas.html', 'Service areas'), 'Areas') + self.city_chips(), 'areas')
-        if self.n == 4: mid = self.line(mid)
+        if self.n == 3: mid = self.line(mid)
         body = self.hero() + self.marquee() + mid + self.contact()
         self.write('index.html', 'Sewer, Water Line and Drain Repair in Snohomish, WA | Limitless Plumbing and Sewer',
                    'Family-owned sewer line, water line and drain repair in Snohomish County. Open 24/7, the owner answers. Call (425) 870-2946.', body, schema, 'home')
@@ -255,7 +248,7 @@ class Page:
                           'trench-excavator.jpg', 'Limitless excavator at a sewer trench', [('index.html', 'Home'), (None, 'Services')])
         mid = self.sec(self.sh('Pick a service', None, None, 'Services') + self.service_cards(), 'svcs') + \
             self.sec(self.sh('Not sure what it is?', 'Call and describe it. We’ll tell you what it sounds like and come take a look.') + btns(), 'unsure')
-        if self.n == 4: mid = self.line(mid)
+        if self.n == 3: mid = self.line(mid)
         self.write('services.html', 'Sewer, Water Line and Drain Services in Snohomish County | Limitless Plumbing and Sewer',
                    'Sewer line repair, water line replacement, drain clearing and hydro jetting, septic repair, and excavation and drainage. Open 24/7.',
                    body + self.marquee() + mid + self.contact(), bodycls='inner')
@@ -274,7 +267,7 @@ class Page:
             self.sec(f'<div class="two"><div>{self.sh("Questions", None, None, "FAQ")}<div class="faq">{faq}</div></div>' +
                      f'<div class="side rv"><div class="mini">{self.counts()}</div><p>We own every machine we bring.</p><p class="fin">Financing is available through Housecall Pro. <a href="financing.html">How it works</a></p></div></div>', 'faqs') + \
             self.sec(self.sh('Read more', None, None, 'Related') + f'<div class="rel">{self.post_cards([p])}<ul class="rlinks rv">{relh}</ul></div>', 'related')
-        if self.n == 4: mid = self.line(mid)
+        if self.n == 3: mid = self.line(mid)
         self.write(s['slug'] + '.html', s['title'] + ('' if s.get('underground') else ' | Limitless Plumbing and Sewer'),
                    s['sub'][:150], body + mid + self.contact(), bodycls='inner svcp')
 
@@ -289,7 +282,7 @@ class Page:
             self.sec(f'<div class="two"><div class="rv">{self.sh("Local to " + c["name"], None, None, "Local")}<p class="lead">{c["local"]}</p></div>{self.map_svg(c["name"])}</div>', 'local') + \
             self.sec(self.sh('What customers say', None, None, 'Reviews') + self.reviews(), 'reviews') + \
             self.sec(self.sh('Nearby', None, ('areas.html', 'All service areas'), 'Nearby') + f'<ul class="chips">{near}</ul>', 'near')
-        if self.n == 4: mid = self.line(mid)
+        if self.n == 3: mid = self.line(mid)
         self.write(c['slug'] + '.html', f'Sewer and Drain Repair in {c["name"]}, WA | Limitless Plumbing and Sewer',
                    f'Sewer line repair, water line replacement and drain clearing in {c["name"]}, WA. Open 24/7. Call (425) 870-2946.',
                    body + mid + self.contact(f'Call {NOWRAP}, any time.'), bodycls='inner cityp')
@@ -298,7 +291,7 @@ class Page:
         body = self.phero('Service Areas in Snohomish County and North King County', 'Our shop is at 402 Pearl St in Snohomish. We’re open 24/7 everywhere we work.',
                           'excavators.jpg', 'Limitless excavators at a house', [('index.html', 'Home'), (None, 'Service areas')])
         mid = self.sec(f'<div class="two"><div>{self.sh("Where we work", None, None, "Areas")}{self.city_chips()}</div>{self.map_svg()}</div>', 'local')
-        if self.n == 4: mid = self.line(mid)
+        if self.n == 3: mid = self.line(mid)
         self.write('areas.html', 'Service Areas: Snohomish, Monroe, Everett, Lynnwood | Limitless Plumbing and Sewer',
                    'Sewer, water line and drain repair across Snohomish County and north King County, from our shop in Snohomish.', body + mid + self.contact(), bodycls='inner')
 
@@ -315,7 +308,7 @@ class Page:
             self.sec(self.sh('Our equipment', 'We own it, we run it, we maintain it.', None, 'Equipment') + self.counts() +
                      '<div class="gal"><div class="ph rv"><img src="../img/excavators.jpg" alt="Two Limitless excavators" loading="lazy"></div><div class="ph rv" style="--d:1"><img src="../img/vactruck.jpg" alt="Limitless vac truck" loading="lazy"></div><div class="ph rv" style="--d:2"><img src="../img/trench-excavator.jpg" alt="Excavator at a trench" loading="lazy"></div></div>', 'eq') + \
             self.sec(self.sh('What customers say', None, None, 'Reviews') + self.reviews(), 'reviews')
-        if self.n == 4: mid = self.line(mid)
+        if self.n == 3: mid = self.line(mid)
         self.write('about.html', 'About Brandon and Limitless Plumbing and Sewer | Snohomish, WA',
                    'Family-owned since 2017. Brandon, a lifetime Snohomish County resident, answers the phone 24/7 and is on most jobs.', body + mid + self.contact(), bodycls='inner')
 
@@ -326,7 +319,7 @@ class Page:
 <h1>Contact Limitless Plumbing and Sewer</h1><p class="lead">Open 24/7, every day. Brandon answers.</p></div>{tiles}</div></section>
 '''
         mid = self.sec(f'<div class="two"><div class="rv">{self.sh("Visit the shop", None, None, "Shop")}<p class="lead">402 Pearl St<br>Snohomish, WA 98290</p><p class="mute">Open 24/7. Call ahead, we’re usually out on a job.</p><h3 style="margin-top:28px">Where we work</h3>{self.city_chips()}</div>{self.map_svg()}</div>', 'local')
-        if self.n == 4: mid = self.line(mid)
+        if self.n == 3: mid = self.line(mid)
         self.write('contact.html', 'Contact Us | Limitless Plumbing and Sewer, Snohomish, WA',
                    'Call or text (425) 870-2946 any time, or send the form. 402 Pearl St, Snohomish, WA. Open 24/7.',
                    body + self.contact('Tell us what’s going on') + mid, bodycls='inner contactp')
@@ -337,14 +330,14 @@ class Page:
         mid = self.sec(f'''<div class="two"><div class="rv">{self.sh("How it works", None, None, "Financing")}
 <ol class="ol"><li>We give you an estimate in person.</li><li>Ask about financing and we send the Housecall Pro link.</li><li>You apply. You’ll see the terms before you agree to anything.</li></ol></div>
 <aside class="now rv" style="--d:1"><h3>Ready to apply?</h3><p>Apply through Housecall Pro, the system we use for estimates and invoices.</p><a class="btn pri" href="#">Apply through Housecall Pro {ARROW}</a></aside></div>''', 'fin')
-        if self.n == 4: mid = self.line(mid)
+        if self.n == 3: mid = self.line(mid)
         self.write('financing.html', 'Financing | Limitless Plumbing and Sewer', 'Apply for financing on sewer and water line work through Housecall Pro.', body + mid + self.contact(), bodycls='inner')
 
     def blog(self):
         body = self.phero('Sewer and Drain Tips from the Job Site', 'Short answers to the questions people ask us on the phone.',
                           'sewer-dig.jpg', 'Sewer line dig', [('index.html', 'Home'), (None, 'Blog')])
         mid = self.sec(self.sh('Latest posts', None, None, 'Posts') + self.post_cards(), 'blog')
-        if self.n == 4: mid = self.line(mid)
+        if self.n == 3: mid = self.line(mid)
         self.write('blog.html', 'Blog: Sewer, Water Line and Drain Tips | Limitless Plumbing and Sewer', 'Plain answers about sewer lines, water line leaks and drain clearing from a Snohomish crew.', body + mid + self.contact(), bodycls='inner')
 
     def post(self, p):
@@ -360,7 +353,7 @@ class Page:
 <p><b>Call {PHONE}, any time.</b></p></div></div></article>
 '''
         mid = self.sec(self.sh('More from the blog', None, ('blog.html', 'All posts'), 'Blog') + self.post_cards(others), 'blog')
-        if self.n == 4: mid = self.line(mid)
+        if self.n == 3: mid = self.line(mid)
         self.write(p['slug'] + '.html', p['title'] + ' | Limitless Plumbing and Sewer', p['dek'], body + mid + self.contact(), bodycls='inner postp')
 
     def all(self):
@@ -376,12 +369,12 @@ def cover():
     tiles = ''.join(f'''<a class="tile" href="c{k}/index.html"><span class="shot"><img src="img/shot-c{k}.jpg" alt="Concept {k} homepage"></span>
 <span class="in"><span class="no">Concept {k} · {c["tone"]}</span><b>{c["name"]}</b><span>{c["blurb"]}</span><span class="go">Open concept {k} →</span></span></a>''' for k, c in CON.items())
     html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Limitless Plumbing and Sewer · Website concepts</title><meta name="description" content="Four website concepts for Limitless Plumbing and Sewer, each with a full set of pages.">
-<meta name="claude:search" content="Four clickable website concepts for Limitless Plumbing and Sewer: home, services, service areas, about, contact and blog.">
+<title>Limitless Plumbing and Sewer · Website concepts</title><meta name="description" content="Three website concepts for Limitless Plumbing and Sewer, each with a full set of pages.">
+<meta name="claude:search" content="Three clickable website concepts for Limitless Plumbing and Sewer: home, services, service areas, about, contact and blog.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/cover.css"></head><body>
 <main class="wrap"><img class="lg" src="img/logo.png" alt="Limitless Plumbing and Sewer" width="170" height="70">
-<h1>Website concepts</h1><p class="lead">Four directions for the new site. Each one is a full clickable site: home, services, service areas, about, contact and blog. Use the bar in the bottom corner to switch concepts on any page.</p>
+<h1>Website concepts</h1><p class="lead">Three directions for the new site. Each one is a full clickable site: home, services, service areas, about, contact and blog. Use the bar in the bottom corner to switch concepts on any page.</p>
 <div class="grid">{tiles}</div>
 </main></body></html>'''
     open(os.path.join(OUT, 'index.html'), 'w').write(html)

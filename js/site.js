@@ -21,7 +21,7 @@ if(k==='ArrowDown'||k==='ArrowRight'){e.preventDefault();sel((i+1)%n,1)}else if(
 var j=document.querySelector('[data-jump]');if(j)j.addEventListener('change',function(){location.href=j.value});
 })();
 // Concept 4: draw the logo's L-P-S pipe in the hero, then run it to the page pipe
-(function(){var hero=document.querySelector('.c4 .hero');if(!hero)return;var NS='http://www.w3.org/2000/svg';
+(function(){var hero=document.querySelector('.c3 .hero');if(!hero)return;var NS='http://www.w3.org/2000/svg';
 var probe=document.createElement('i');probe.style.cssText='position:absolute;top:0;left:var(--rail);width:var(--pipe);height:1px;visibility:hidden';hero.appendChild(probe);
 var svg=document.createElementNS(NS,'svg');svg.setAttribute('class','lps');svg.setAttribute('aria-hidden','true');hero.insertBefore(svg,hero.querySelector('.wrap'));
 function draw(){var W=hero.clientWidth,H=hero.clientHeight,hr=hero.getBoundingClientRect(),pr=probe.getBoundingClientRect(),p=pr.width,rx=pr.left-hr.left+p/2;

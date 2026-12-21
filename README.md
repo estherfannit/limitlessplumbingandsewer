@@ -1,20 +1,19 @@
 # Limitless Plumbing and Sewer: website concepts
 
-Four clickable website concepts for Limitless Plumbing and Sewer (Snohomish, WA). Open `index.html` to see the cover page, then pick a concept.
+Three clickable website concepts for Limitless Plumbing and Sewer (Snohomish, WA). Open `index.html` to see the cover page, then pick a concept.
 
 | Folder | Concept |
 | --- | --- |
-| `c1/` | Concept 1, dark: Night crew |
-| `c2/` | Concept 2, dark: Editorial |
-| `c3/` | Concept 3, light: Plain and local |
-| `c4/` | Concept 4, dark: Pipeline |
+| `c1/` | Concept 1, dark: Editorial |
+| `c2/` | Concept 2, light: Plain and local |
+| `c3/` | Concept 3, dark: Pipeline |
 
 Each concept has the same pages: home, services, six service pages, service areas, four city pages, about, contact, financing, the blog and three posts. The bar in the bottom corner switches concepts on any page.
 
 ## Files
 
-- `css/base.css` holds the shared layout. `css/c1.css` to `css/c4.css` hold each concept's look.
-- `js/site.js` runs the scroll effects, the symptom picker, the form message and the Concept 4 hero pipe.
+- `css/base.css` holds the shared layout. `css/c1.css` to `css/c3.css` hold each concept's look.
+- `js/site.js` runs the scroll effects, the symptom picker, the form message and the Concept 3 hero pipe.
 - `img/` holds the photos and logo.
 - `tools/content.py` holds all the page copy. `tools/gen.py` builds the HTML pages from it.
 
