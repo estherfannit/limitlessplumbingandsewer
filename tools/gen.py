@@ -20,9 +20,14 @@ CON = {
          sub='Family-owned sewer, water line and drain repair in Snohomish County, with our own excavators and vac truck.'),
 }
 
-NAV = [('services.html', 'Services'), ('excavation-drainage.html', 'Excavation'), ('areas.html', 'Service areas'), ('about.html', 'About'), ('contact.html', 'Contact')]
+NAV = [('services.html', 'Services', [('services.html', 'All services')] + [(x['slug'] + '.html', x['name']) for x in SERVICES]),
+       ('underground.html', 'Underground', [('underground.html', 'Overview')] + [(u['slug'] + '.html', u['name']) for u in UG] + [('underground-projects.html', 'Projects')]),
+       ('areas.html', 'Service areas', [('areas.html', 'All service areas')] + [(c['slug'] + '.html', c['name']) for c in CITIES]),
+       ('about.html', 'About', None), ('contact.html', 'Contact', None)]
+UG_TODO = '<!-- TODO: confirm with Brandon whether Underground pages use 425-559-8886 -->'
 
 PAGES = [('index.html', 'Home'), ('services.html', 'Services')] + [(s['slug'] + '.html', s['short']) for s in SERVICES] + \
+        [('underground.html', 'Underground')] + [(u['slug'] + '.html', 'Underground: ' + u['short']) for u in UG] + [('underground-projects.html', 'Underground: Projects')] + \
         [('areas.html', 'Service areas')] + [(c['slug'] + '.html', c['name']) for c in CITIES] + \
         [('about.html', 'About'), ('contact.html', 'Contact'), ('financing.html', 'Financing'), ('blog.html', 'Blog')] + \
         [(p['slug'] + '.html', 'Post: ' + p['title'][:28] + '…') for p in POSTS]
@@ -65,8 +70,18 @@ class Page:
 </head>'''
 
     def header(self, cur):
-        links = ''.join(f'<a href="{h}"{" aria-current=page" if h == cur else ""}>{t}</a>' for h, t in NAV)
-        mob = links + f'<a href="blog.html">Blog</a>'
+        cur_a = lambda h: ' aria-current="page"' if h == cur else ''
+        links, mob = '', ''
+        for h, t, kids in NAV:
+            on = h == cur or any(k == cur for k, _ in (kids or []))
+            if kids:
+                sub = ''.join(f'<a href="{k}"{cur_a(k)}>{kt}</a>' for k, kt in kids)
+                links += f'<div class="nv{" on" if on else ""}"><a class="nt" href="{h}"{cur_a(h)}>{t}</a><div class="sub"><div class="subin">{sub}</div></div></div>'
+                mob += f'<details class="mg"{" open" if on else ""}><summary>{t}</summary><div class="mgl">{sub}</div></details>'
+            else:
+                links += f'<a href="{h}"{cur_a(h)}>{t}</a>'
+                mob += f'<a href="{h}"{cur_a(h)}>{t}</a>'
+        mob += '<a href="blog.html">Blog</a>'
         return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html"><img src="../img/logo.png" alt="Limitless Plumbing and Sewer home" width="146" height="60"></a>
@@ -78,7 +93,7 @@ class Page:
 '''
 
     def footer(self):
-        sv = ''.join(f'<li><a href="{s["slug"]}.html">{s["short"]}</a></li>' for s in SERVICES)
+        sv = ''.join(f'<li><a href="{s["slug"]}.html">{s["short"]}</a></li>' for s in SERVICES) + '<li><a href="underground.html">Excavation and drainage</a></li>'
         ct = ''.join(f'<li><a href="{c["slug"]}.html">{c["name"]}</a></li>' for c in CITIES) + '<li><a href="areas.html">All service areas</a></li>'
         return f'''<footer class="foot"><div class="wrap">
 <div class="fcols">
@@ -88,7 +103,7 @@ class Page:
 <div><h3>Service areas</h3><ul>{ct}</ul></div>
 <div><h3>Company</h3><ul><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="financing.html">Financing</a></li><li><a href="contact.html">Contact</a></li></ul></div>
 </div>
-<div class="legal"><span>© {YEAR} {NAME}. Licensed and insured. WA license #{LICENSE}.</span><span>Excavation and drainage by Limitless Underground Solutions.</span></div>
+<div class="legal"><span>© {YEAR} {NAME}. Licensed and insured. WA license #{LICENSE}.</span><span>Excavation and drainage by <a href="underground.html">Limitless Underground Solutions</a>.</span></div>
 </div></footer>
 <div class="callbar">{call_btn('pri', 'Call')}{text_btn('alt')}</div>
 '''
@@ -102,9 +117,9 @@ class Page:
         return f'''<nav class="flip" aria-label="Concept pages">{chips}<span class="sep"></span><a href="{prv}" aria-label="Previous page">‹</a>
 <select aria-label="Jump to a page" data-jump>{opts}</select><a href="{nxt}" aria-label="Next page">›</a></nav>'''
 
-    def write(self, fname, title, desc, body, schema=None, bodycls=''):
+    def write(self, fname, title, desc, body, schema=None, bodycls='', todo=''):
         self.k = 0
-        html = self.head(title, desc, schema) + f'\n<body class="c{self.n} {bodycls}">\n' + self.header(fname) + \
+        html = self.head(title, desc, schema) + f'\n<body class="c{self.n} {bodycls}">\n' + (todo + '\n' if todo else '') + self.header(fname) + \
             f'<main id="main">\n{body}</main>\n' + self.footer() + self.flip(fname) + '\n<script src="../js/site.js"></script>\n</body></html>\n'
         d = os.path.join(OUT, f'c{self.n}'); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, fname), 'w').write(html)
@@ -115,7 +130,7 @@ class Page:
 
     def marquee(self):
         if self.n != 1: return ''
-        items = ''.join(f'<span>{s["short"]}</span><i aria-hidden="true">✦</i>' for s in SERVICES) + '<span>Open 24/7</span><i aria-hidden="true">✦</i>'
+        items = ''.join(f'<span>{s["short"]}</span><i aria-hidden="true">✦</i>' for s in SERVICES) + '<span>Excavation and drainage</span><i aria-hidden="true">✦</i><span>Open 24/7</span><i aria-hidden="true">✦</i>'
         return f'<div class="marq" aria-hidden="true"><div class="mq">{items}{items}</div></div>\n'
 
     def picker(self):
@@ -126,7 +141,7 @@ class Page:
             hid = '' if i == 0 else ' hidden'
             panels += f'''<div class="pp" role="tabpanel" id="pp{i}" aria-labelledby="pt{i}"{hid}><h3>{h}</h3>
 <dl><dt>What it usually means</dt><dd>{means}</dd><dt>What to do now</dt><dd>{todo}</dd></dl>
-<div class="btns">{call_btn()}<a class="btn alt" href="{slug}.html"><span>{SV[slug]["short"]}</span>{ARROW}</a></div></div>'''
+<div class="btns">{call_btn()}<a class="btn alt" href="{slug}.html"><span>{SHORT[slug]}</span>{ARROW}</a></div></div>'''
         return f'<div class="picker rv"><div class="tabs" role="tablist" aria-label="Pick what you’re seeing">{tabs}</div><div class="panels">{panels}</div></div>'
 
     def counts(self):
@@ -143,14 +158,27 @@ class Page:
         return '<div class="cards posts">' + ''.join(f'''<a class="card pc rv" style="--d:{i}" href="{p["slug"]}.html"><span class="pim"><img src="../img/{p["img"]}" alt="" loading="lazy"></span>
 <span class="in"><span class="meta">{p["date"]} · {p["read"]}</span><span class="t">{p["title"]}</span><span class="go">Read {ARROW}</span></span></a>''' for i, p in enumerate(posts)) + '</div>'
 
-    def service_cards(self, slugs=None):
+    def service_cards(self, slugs=None, ug=True):
         out = ''
         for i, s in enumerate(SERVICES):
             if slugs and s['slug'] not in slugs: continue
-            ug = ' ug' if s.get('underground') else ''
-            tag = '<span class="k">Limitless Underground Solutions</span>' if s.get('underground') else ''
-            out += f'<a class="card sc rv{ug}" style="--d:{i % 3}" href="{s["slug"]}.html">{tag}<span class="t">{s["name"]}</span><span class="p">{s["card"]}</span><span class="go">See how we fix it {ARROW}</span></a>'
+            out += f'<a class="card sc rv" style="--d:{i % 3}" href="{s["slug"]}.html"><span class="t">{s["name"]}</span><span class="p">{s["card"]}</span><span class="go">See how we fix it {ARROW}</span></a>'
+        if ug:
+            out += f'<a class="card sc rv ug" style="--d:2" href="underground.html"><span class="k">{UG_LABEL}</span><span class="t">Excavation and drainage</span><span class="p">Digging, yard drainage, hydro vac and land clearing with our own machines.</span><span class="go">See Underground {ARROW}</span></a>'
         return f'<div class="cards svc">{out}</div>'
+
+    def ug_cards(self, exclude=None):
+        out = ''
+        for i, u in enumerate(UG):
+            if u['slug'] == exclude: continue
+            out += f'<a class="card sc rv" style="--d:{i % 3}" href="{u["slug"]}.html"><span class="t">{u["name"]}</span><span class="p">{u["card"]}</span><span class="go">Learn more {ARROW}</span></a>'
+        if exclude != 'underground-projects':
+            out += f'<a class="card sc rv ug" style="--d:1" href="underground-projects.html"><span class="t">Projects</span><span class="p">Photos from real jobs: trenches, drains, clearing and site work.</span><span class="go">See the photos {ARROW}</span></a>'
+        return f'<div class="cards svc">{out}</div>'
+
+    def gallery(self, items, lb=True):
+        figs = ''.join(f'<figure class="gi rv" style="--d:{i % 4}"><a href="../img/{f}" data-lb><img src="../img/{f}" alt="{c}" loading="lazy"></a><figcaption>{c}</figcaption></figure>' for i, (f, c) in enumerate(items))
+        return f'<div class="gallery">{figs}</div>'
 
     def city_chips(self, exclude=None):
         li = ''.join(f'<li><a href="{c["slug"]}.html"{" class=home" if c.get("home") else ""}>{c["name"]}{"<small>Home base</small>" if c.get("home") else ""}</a></li>' for c in CITIES if c['slug'] != exclude)
@@ -189,10 +217,10 @@ class Page:
 </div></section>
 '''
 
-    def phero(self, h1, sub, img, alt, crumbs, extra=''):
+    def phero(self, h1, sub, img, alt, crumbs, extra='', kick=''):
         cr = ' <span aria-hidden="true">/</span> '.join(f'<a href="{h}">{t}</a>' if h else f'<span>{t}</span>' for h, t in crumbs)
         return f'''<section class="phero"><i class="pdrop" aria-hidden="true"></i><div class="wrap">
-<div class="pt rv"><nav class="crumbs" aria-label="Breadcrumb">{cr}</nav><h1>{h1}</h1><p class="lead">{sub}</p>{btns()}{extra}</div>
+<div class="pt rv"><nav class="crumbs" aria-label="Breadcrumb">{cr}</nav>{f'<p class="kick">{kick}</p>' if kick else ''}<h1>{h1}</h1><p class="lead">{sub}</p>{btns()}{extra}</div>
 <div class="ph rv" style="--d:1"><img src="../img/{img}" alt="{alt}"></div></div></section>
 '''
 
@@ -210,7 +238,8 @@ class Page:
 </div></section>
 '''
         if self.n == 2:
-            opts = ''.join(f'<li><a href="{x["slug"]}.html"><b>{x["short"]}</b><span>{x["card"]}</span>{ARROW}</a></li>' for x in SERVICES if x['slug'] != 'main-line-drains')
+            opts = ''.join(f'<li><a href="{x["slug"]}.html"><b>{x["short"]}</b><span>{x["card"]}</span>{ARROW}</a></li>' for x in SERVICES if x['slug'] != 'main-line-drains') + \
+                f'<li><a href="underground.html"><b>Excavation and drainage</b><span>Water pooling by the house or a yard that stays soggy.</span>{ARROW}</a></li>'
             return f'''<section class="hero"><div class="wrap">
 <div class="hgrid"><div class="htext"><h1 class="rv">{c["h1"]}</h1><p class="lead rv" style="--d:1">{c["sub"]}</p><div class="rv" style="--d:2">{btns()}</div></div>
 <div class="hph rv" style="--d:1"><img src="../img/excavators.jpg" alt="Two Limitless Plumbing and Sewer excavators parked at a house" fetchpriority="high"></div></div>
@@ -250,7 +279,7 @@ class Page:
             self.sec(self.sh('Not sure what it is?', 'Call and describe it. We’ll tell you what it sounds like and come take a look.') + btns(), 'unsure')
         if self.n == 3: mid = self.line(mid)
         self.write('services.html', 'Sewer, Water Line and Drain Services in Snohomish County | Limitless Plumbing and Sewer',
-                   'Sewer line repair, water line replacement, drain clearing and hydro jetting, septic repair, and excavation and drainage. Open 24/7.',
+                   'Sewer line repair, water line replacement, drain clearing and hydro jetting, septic repair, and excavation and drainage through Limitless Underground Solutions. Open 24/7.',
                    body + self.marquee() + mid + self.contact(), bodycls='inner')
 
     def service(self, s):
@@ -259,7 +288,6 @@ class Page:
         p = PT[s['post']]
         rel = [x for x in SERVICES if x['slug'] != s['slug']][:3]
         relh = ''.join(f'<li><a href="{x["slug"]}.html">{x["name"]} {ARROW}</a></li>' for x in rel)
-        ug = 'Limitless Underground Solutions' if s.get('underground') else 'Services'
         body = self.phero(s['h1'], s['sub'], s['img'], s['alt'], [('index.html', 'Home'), ('services.html', 'Services'), (None, s['name'])])
         mid = self.sec(f'''<div class="two"><div>{self.sh("Signs to watch for", None, None, "Signs")}<ul class="ticks rv">{signs}</ul></div>
 <aside class="now rv" style="--d:1"><h3>Seeing this right now?</h3><p>Call any time. Brandon picks up.</p>{call_btn()}</aside></div>''', 'signs') + \
@@ -268,7 +296,7 @@ class Page:
                      f'<div class="side rv"><div class="mini">{self.counts()}</div><p>We own every machine we bring.</p><p class="fin">Financing is available through Housecall Pro. <a href="financing.html">How it works</a></p></div></div>', 'faqs') + \
             self.sec(self.sh('Read more', None, None, 'Related') + f'<div class="rel">{self.post_cards([p])}<ul class="rlinks rv">{relh}</ul></div>', 'related')
         if self.n == 3: mid = self.line(mid)
-        self.write(s['slug'] + '.html', s['title'] + ('' if s.get('underground') else ' | Limitless Plumbing and Sewer'),
+        self.write(s['slug'] + '.html', s['title'] + ' | Limitless Plumbing and Sewer',
                    s['sub'][:150], body + mid + self.contact(), bodycls='inner svcp')
 
     def city(self, c):
@@ -278,7 +306,7 @@ class Page:
         sub = f'{c["dist"]} Open 24/7 for sewer backups, water line leaks and clogged drains in {c["name"]}.'
         img = {'snohomish': 'excavators.jpg', 'monroe': 'sewer-dig.jpg', 'everett': 'trench-pipe.jpg', 'lynnwood': 'vactruck.jpg'}[c['slug']]
         body = self.phero(h1, sub, img, f'Limitless crew on a job near {c["name"]}', [('index.html', 'Home'), ('areas.html', 'Service areas'), (None, c['name'])])
-        mid = self.sec(self.sh(f'What we do in {c["name"]}', None, None, 'Services') + self.service_cards(['sewer-repair', 'water-line-repair', 'drain-clearing', 'septic-repair', 'main-line-drains', 'excavation-drainage']), 'svcs') + \
+        mid = self.sec(self.sh(f'What we do in {c["name"]}', None, None, 'Services') + self.service_cards(), 'svcs') + \
             self.sec(f'<div class="two"><div class="rv">{self.sh("Local to " + c["name"], None, None, "Local")}<p class="lead">{c["local"]}</p></div>{self.map_svg(c["name"])}</div>', 'local') + \
             self.sec(self.sh('What customers say', None, None, 'Reviews') + self.reviews(), 'reviews') + \
             self.sec(self.sh('Nearby', None, ('areas.html', 'All service areas'), 'Nearby') + f'<ul class="chips">{near}</ul>', 'near')
@@ -303,7 +331,7 @@ class Page:
 <p>I’ve lived in Snohomish County my whole life. I worked as a plumber for 7 years, then started Limitless in 2017.</p>
 <p>We’re family-owned. I answer the phone day or night, and I’m out on most jobs. I take care of your home as I would my own.</p>
 <p>We bought our own excavators and vac truck so we don’t wait on anyone. When you call, we can get moving.</p>
-<p>Limitless Underground Solutions is our excavation and drainage side. Same crew, same phone number.</p></div>
+<p><a href="underground.html">Limitless Underground Solutions</a> is our excavation and drainage side. Same crew, same phone number.</p></div>
 <ul class="facts2 rv" style="--d:1">{facts}</ul></div>''', 'story') + \
             self.sec(self.sh('Our equipment', 'We own it, we run it, we maintain it.', None, 'Equipment') + self.counts() +
                      '<div class="gal"><div class="ph rv"><img src="../img/excavators.jpg" alt="Two Limitless excavators" loading="lazy"></div><div class="ph rv" style="--d:1"><img src="../img/vactruck.jpg" alt="Limitless vac truck" loading="lazy"></div><div class="ph rv" style="--d:2"><img src="../img/trench-excavator.jpg" alt="Excavator at a trench" loading="lazy"></div></div>', 'eq') + \
@@ -356,9 +384,63 @@ class Page:
         if self.n == 3: mid = self.line(mid)
         self.write(p['slug'] + '.html', p['title'] + ' | Limitless Plumbing and Sewer', p['dek'], body + mid + self.contact(), bodycls='inner postp')
 
+    # ---------- Limitless Underground Solutions ----------
+    def ug_crumbs(self, name=None):
+        return [('index.html', 'Home'), ('underground.html', 'Underground')] + ([(None, name)] if name else [])
+
+    def ug_main_note(self, slugs):
+        if not slugs: return ''
+        links = ' and '.join(f'<a href="{x}.html">{SV[x]["name"].lower()}</a>' for x in slugs)
+        return f'<p class="mainnote rv">The pipe work itself is on our main service pages: see {links}.</p>'
+
+    def ug_hub(self):
+        h = UG_HUB
+        body = self.phero(h['h1'], h['sub'], h['img'], h['alt'], self.ug_crumbs(), kick=UG_LABEL)
+        intro = f'''<div class="two"><div class="story rv">{self.sh("The digging side of Limitless", None, None, "About")}
+<p>Limitless Underground Solutions handles excavation, drainage, hydro vac and land clearing. It’s the same family-owned crew as Limitless Plumbing and Sewer, and the same phone number.</p>
+<p>We own every machine we bring, so we don’t wait on a rental yard or hand the job to someone else.</p></div>
+<div class="side rv" style="--d:1"><div class="mini">{self.counts()}</div><p>3 excavators, a vac truck, 4 service trucks and 2 dump trucks.</p></div></div>'''
+        strip = self.gallery(UG_PROJECTS[:8])
+        mid = self.sec(intro, 'story') + \
+            self.sec(self.sh('What we do', None, None, 'Services') + self.ug_cards(), 'svcs') + \
+            self.sec(self.sh('Sewer and water lines', 'Digging for a new sewer or water line? The pipe work is on our main service pages, and the same crew digs it.') +
+                     self.service_cards(['sewer-repair', 'water-line-repair'], ug=False), 'related') + \
+            self.sec(self.sh('Recent jobs', None, ('underground-projects.html', 'All projects'), 'Projects') + strip, 'projects')
+        if self.n == 3: mid = self.line(mid)
+        self.write('underground.html', h['title'], 'Excavation, yard drainage, hydro vac and land clearing in Snohomish County from Limitless Underground Solutions. Our own equipment. Call (425) 870-2946.',
+                   body + mid + self.contact(), bodycls='inner ugp', todo=UG_TODO)
+
+    def ug_page(self, u):
+        dos = ''.join(f'<li>{x}</li>' for x in u['do'])
+        faq = ''.join(f'<details class="rv"><summary>{q}</summary><p>{a}</p></details>' for q, a in u['faq'])
+        sib = [x for x in UG if x['slug'] != u['slug']]
+        relh = ''.join(f'<li><a href="{x["slug"]}.html">{x["name"]} {ARROW}</a></li>' for x in sib) + f'<li><a href="underground-projects.html">Projects {ARROW}</a></li>'
+        body = self.phero(u['h1'], u['sub'], u['img'], u['alt'], self.ug_crumbs(u['name']), kick=UG_LABEL)
+        mid = self.sec(f'''<div class="two"><div>{self.sh(u["do_title"], None, None, "Scope")}<ul class="ticks rv">{dos}</ul>{self.ug_main_note(u["main"])}</div>
+<aside class="now rv" style="--d:1"><h3>Have a job in mind?</h3><p>Call any time. Brandon picks up.</p>{call_btn()}</aside></div>''', 'signs') + \
+            self.sec(self.sh('How a job goes', None, None, 'Process') + self.steps(u['fix']), 'how') + \
+            self.sec(f'<div class="two"><div>{self.sh("Questions", None, None, "FAQ")}<div class="faq">{faq}</div></div>' +
+                     f'<div class="side rv"><div class="mini">{self.counts()}</div><p>We own every machine we bring.</p><p class="fin">Financing is available through Housecall Pro. <a href="financing.html">How it works</a></p></div></div>', 'faqs') + \
+            self.sec(self.sh('More from Underground', None, ('underground.html', 'Overview'), 'Related') + f'<div class="rel">{self.gallery([g for g in UG_PROJECTS if g[0] != u["img"]][:2])}<ul class="rlinks rv">{relh}</ul></div>', 'related')
+        if self.n == 3: mid = self.line(mid)
+        self.write(u['slug'] + '.html', u['title'], u['sub'][:155], body + mid + self.contact(), bodycls='inner svcp ugp', todo=UG_TODO)
+
+    def ug_projects(self):
+        body = self.phero('Excavation and Drainage Projects', 'Photos from real Limitless Underground Solutions jobs around Snohomish County. Tap a photo to see it bigger.',
+                          'ug-trench-dig.jpg', 'Limitless excavator digging a trench', self.ug_crumbs('Projects'), kick=UG_LABEL)
+        mid = self.sec(self.sh('Job photos', None, None, 'Gallery') + self.gallery(UG_PROJECTS), 'projects') + \
+            self.sec(self.sh('What we do', None, None, 'Services') + self.ug_cards('underground-projects'), 'svcs')
+        if self.n == 3: mid = self.line(mid)
+        self.write('underground-projects.html', 'Excavation and Drainage Projects | Limitless Underground Solutions',
+                   'Photos of real excavation, drainage, hydro vac and land clearing jobs by Limitless Underground Solutions in Snohomish County.',
+                   body + mid + self.contact(), bodycls='inner ugp', todo=UG_TODO)
+
     def all(self):
         self.home(); self.services()
         for s in SERVICES: self.service(s)
+        self.ug_hub()
+        for u in UG: self.ug_page(u)
+        self.ug_projects()
         self.areas()
         for c in CITIES: self.city(c)
         self.about(); self.contact_page(); self.financing(); self.blog()

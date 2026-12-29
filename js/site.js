@@ -42,3 +42,21 @@ out+='<path class="fl" d="'+d+'" stroke-width="'+p+'"/>';
 svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.innerHTML=out}
 draw();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(draw,120)});
 document.fonts&&document.fonts.ready.then(draw)})();
+// project photo lightbox
+(function(){var links=[].slice.call(document.querySelectorAll('[data-lb]'));if(!links.length)return;
+var box=document.createElement('div');box.className='lb';box.hidden=true;box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Photo');
+box.innerHTML='<button type="button" aria-label="Close">×</button><figure style="margin:0"><img alt=""><p></p></figure>';document.body.appendChild(box);
+var img=box.querySelector('img'),cap=box.querySelector('p'),btn=box.querySelector('button'),last=null;
+function close(){box.hidden=true;if(last)last.focus()}
+links.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();last=a;var i=a.querySelector('img');img.src=a.getAttribute('href');img.alt=i?i.alt:'';cap.textContent=i?i.alt:'';box.hidden=false;btn.focus()})});
+btn.addEventListener('click',close);box.addEventListener('click',function(e){if(e.target===box)close()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!box.hidden)close()});
+})();
+// close desktop dropdowns with Escape
+document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var a=document.activeElement;if(a&&a.closest&&a.closest('.nv')){a.closest('.nv').querySelector('.nt').focus();a.blur()}});
+// Old limitlessundergroundsolutions.com links carried a #section. After the 301 to underground.html,
+// send each one on to its matching page (see redirect-map.md).
+(function(){if(!/(^|\/)underground\.html$/.test(location.pathname))return;
+var m={service1:'drain-clearing.html',service2:'underground-drainage.html',service3:'sewer-repair.html',service4:'water-line-repair.html',
+service6:'underground-land-clearing.html',service7:'underground-excavation.html',gallery:'underground-projects.html',contactus:'contact.html'};
+var h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();

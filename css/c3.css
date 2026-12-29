@@ -66,3 +66,6 @@ h1{font-weight:850}h2{font-weight:800}
 @keyframes showc{to{opacity:1}}
 .lps .cp{animation-name:showc}
 @media(prefers-reduced-motion:reduce){.lps .d{stroke-dashoffset:0;animation:none}.lps .cp{opacity:1}.lps .fl{opacity:.55}}
+/* Underground label reads like a pipe tag */
+.kick{border-radius:5px;border:1.5px solid var(--g);background:none}
+.gi a{border:1px solid var(--line)}

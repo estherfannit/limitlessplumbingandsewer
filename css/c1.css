@@ -92,3 +92,10 @@ h3{letter-spacing:-.02em;font-weight:600}
 
 
 @media(max-width:760px){.hero{padding:8px 8px 0}.hbox{min-height:680px}.hin{padding:120px 18px 28px}}
+/* dropdowns inside the pill nav */
+.nv .nt{padding:8px 16px;border-radius:999px}
+.nv:hover>.nt,.nv:focus-within>.nt,.nv.on>.nt{background:var(--ink);color:var(--bg)}
+.sub{padding-top:14px}
+.nav .sub a:hover{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
+.kick{background:var(--g);color:#06140A}
+.gi a{border-radius:var(--r)}

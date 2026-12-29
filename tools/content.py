@@ -31,7 +31,7 @@ PICKER = [
      'Keep water use low and call us before it backs up.', 'septic-repair'),
     ('Water by the foundation', 'Water pooling against the house',
      'The yard is draining toward the house. It needs drainage or regrading.',
-     'Call Limitless Underground Solutions. We bring the excavator.', 'excavation-drainage'),
+     'Call Limitless Underground Solutions. We bring the excavator.', 'underground-drainage'),
 ]
 
 SERVICES = [
@@ -106,20 +106,6 @@ SERVICES = [
            ('Fix the cause', 'If the pipe is damaged, we explain the repair.')],
       faq=[('Can you come out at night?', 'Yes. We’re open 24/7.'), ('Do you offer financing?', 'Yes, through Housecall Pro.')],
       post='hydro-jetting-drain-clearing'),
- dict(slug='excavation-drainage', name='Excavation and drainage', short='Excavation and drainage', underground=True,
-      card='Water pooling by the house or a yard that stays soggy.',
-      title='Excavation and Drainage in Snohomish County | Limitless Underground Solutions',
-      h1='Excavation and Drainage in Snohomish County',
-      sub='Water pooling against the foundation, or a yard that never dries? Limitless Underground Solutions does the digging: drainage, regrading, trenching and hydro vac.',
-      img='regrade.jpg', alt='Regraded yard after a drainage job',
-      signs=['Water pooling against the foundation', 'A yard that stays soggy', 'Downspouts with nowhere to drain', 'A trench or utility dig you need done'],
-      fix=[('Walk the site', 'We look at where the water comes from and where it should go.'),
-           ('Explain', 'A plain plan and an estimate, in person.'),
-           ('Dig', 'Our excavators, our dump trucks, our crew.')],
-      faq=[('Is Limitless Underground Solutions the same company?', 'Yes. It’s our excavation and drainage side. Same crew, same phone number.'),
-           ('Do you do hydro vac and locates?', 'Yes. Ask when you call.'),
-           ('Do you offer financing?', 'Yes, through Housecall Pro.')],
-      post='water-line-leak-check'),
 ]
 SV = {s['slug']: s for s in SERVICES}
 
@@ -178,3 +164,93 @@ POSTS = [
             ('h2', 'Call us next'), ('p', 'We trace the line, find the leak and tell you whether it’s a repair or a new line.')]),
 ]
 PT = {p['slug']: p for p in POSTS}
+
+# ---------- Limitless Underground Solutions (excavation and drainage side) ----------
+UG_LABEL = 'Limitless Underground Solutions'
+UG_HUB = dict(slug='underground', name='Limitless Underground Solutions', short='Underground overview',
+    title='Excavation and Drainage in Snohomish County | Limitless Underground Solutions',
+    h1='Excavation, Drainage and Site Work in Snohomish County',
+    sub='Limitless Underground Solutions is the digging side of Limitless. Same crew, same phone number, and our own excavators, vac truck and dump trucks.',
+    img='ug-trench-wide.jpg', alt='Limitless excavator beside a long open trench in a residential yard')
+
+UG = [
+ dict(slug='underground-excavation', name='Excavation', short='Excavation',
+      card='Trenches for sewer and water lines, utility trenches and site work.',
+      title='Excavation Contractor in Snohomish County | Limitless Underground Solutions',
+      h1='Excavation in Snohomish County',
+      sub='Trenches for sewer and water lines, utility trenches and site work. We run our own excavators, so the job starts when you’re ready, not when a rental frees up.',
+      img='ug-trench-dig.jpg', alt='Limitless excavator digging a trench along a fence line',
+      do_title='What we dig', do=['Trenches for new sewer and water lines', 'Utility trenches', 'Site prep and grading for level pads, foundations and slopes', 'Footing and foundation digs', 'Backfill and compaction when the work is done'],
+      fix=[('Walk the site', 'We look at what needs to go in the ground, what’s already there and where the spoils go.'),
+           ('Locate first', 'Public utilities get marked through 811 before anyone digs. Private lines get found too.'),
+           ('Dig and backfill', 'Our excavators and dump trucks, our crew. We backfill and leave the site graded.')],
+      faq=[('Do you do the sewer or water line too?', 'Yes. The pipe work is the main side of the business. See sewer line repair or water line repair.'),
+           ('How big a job do you take on?', 'From one hole for a sewer repair to a full trench run or site prep for a build. Call and tell us what you have.'),
+           ('Do you haul the dirt away?', 'Yes. We run two dump trucks, so spoils and debris leave with us.')],
+      main=['sewer-repair', 'water-line-repair']),
+ dict(slug='underground-drainage', name='Drainage', short='Drainage',
+      card='French drains, yard drainage, storm and curtain drains, wet spots.',
+      title='Yard Drainage and French Drains in Snohomish County | Limitless Underground Solutions',
+      h1='Yard Drainage and French Drains in Snohomish County',
+      sub='Water pooling against the foundation, or a wet spot in the yard that never dries? We put in drains that move the water where it should go.',
+      img='ug-drain-gravel.jpg', alt='New drain pipe laid on gravel in an open drainage trench',
+      do_title='Signs you need drainage', do=['Water pooling against the foundation', 'A wet spot in the yard that stays soggy', 'Downspouts with nowhere to drain', 'Water running across the yard toward the house', 'Lawns, gardens or trees drowning in wet soil'],
+      fix=[('Find the water', 'We walk the yard and look at where the water comes from and where it can go.'),
+           ('Plan the drain', 'French drain, curtain drain, storm line or regrading. You get a plain plan and an estimate in person.'),
+           ('Dig and install', 'We trench, lay pipe and gravel, connect downspouts and backfill.')],
+      faq=[('What’s the difference between a French drain and a curtain drain?', 'Both are gravel-filled trenches with a perforated pipe. A French drain collects water where it pools. A curtain drain sits uphill and catches water before it reaches the house.'),
+           ('Is a wet spot always a drainage problem?', 'Not always. If it’s wet when it hasn’t rained, it could be a leaking water line. We check that first.'),
+           ('When is the best time to fix drainage?', 'Before the wet months if you can. From November to March is when you’ll see the problem most.')],
+      main=['water-line-repair']),
+ dict(slug='underground-hydro-vac', name='Hydro vac', short='Hydro vac',
+      card='Vacuum excavation to dig safely around buried utilities.',
+      title='Hydro Vac Excavation and Utility Locates in Snohomish County | Limitless Underground Solutions',
+      h1='Hydro Vac Excavation in Snohomish County',
+      sub='When there are gas, power or water lines in the ground, a bucket is the wrong tool. Our vac truck uses water and suction to dig without hitting what’s buried.',
+      img='vactruck.jpg', alt='Limitless vac truck and crew member at a dig',
+      do_title='When to use hydro vac', do=['Digging near gas, power, water or fiber lines', 'Exposing utilities to confirm where they are', 'Potholing before a trench or bore', 'Tight spaces where an excavator won’t fit'],
+      fix=[('Locate', 'Public utilities get marked through 811. We find and mark the private lines on your property.'),
+           ('Vac the hole', 'High-pressure water loosens the soil and the truck vacuums it into the tank.'),
+           ('Expose and confirm', 'The line is uncovered without a scratch, so the rest of the job can go ahead safely.')],
+      faq=[('What is hydro vac excavation?', 'Digging with pressurized water and a strong vacuum instead of a bucket. It moves soil without damaging what’s buried in it.'),
+           ('Do you do underground locates?', 'Yes. Public lines are marked through 811. We also locate private lines on the property, like the sewer and water lines to the house.'),
+           ('Where does the dirt go?', 'Into the truck’s tank. We haul it off.')],
+      main=['sewer-repair']),
+ dict(slug='underground-land-clearing', name='Land clearing and debris removal', short='Land clearing',
+      card='Lot clearing, stump and debris hauling, and cleanup.',
+      title='Land Clearing and Debris Removal in Snohomish County | Limitless Underground Solutions',
+      h1='Land Clearing and Debris Removal in Snohomish County',
+      sub='Clearing a lot, pulling stumps or hauling off a pile? We bring the excavator and the dump trucks and take several tons out in one go.',
+      img='ug-debris.jpg', alt='Stumps and debris pulled out of a yard by a Limitless excavator',
+      do_title='What we clear', do=['Brush, stumps and small trees on a lot', 'Old concrete, rock and fill', 'Debris piles from a build or a cleanup', 'Grading the lot once it’s clear'],
+      fix=[('Walk the lot', 'We look at what has to go and how to get the machines in.'),
+           ('Clear and load', 'Our excavator clears and loads straight into our dump trucks.'),
+           ('Haul and grade', 'We haul it off and leave the ground graded and ready.')],
+      faq=[('How much can you haul?', 'Several tons at a time. No trips back and forth to the dump on your end.'),
+           ('Do you clear lots for new builds?', 'Yes. We can clear the lot, then do the site prep and utility trenches too.'),
+           ('Do you work on large properties?', 'Yes. Call and tell us the size of the lot.')],
+      main=[]),
+]
+UGS = {u['slug']: u for u in UG}
+
+UG_PROJECTS = [
+ ('ug-trench-wide.jpg', 'Trench for a new sewer line along a fence line'),
+ ('ug-drain-gravel.jpg', 'Drain pipe on a gravel bed in a drainage trench'),
+ ('ug-pipe-crew.jpg', 'Setting a sewer cleanout in an open trench'),
+ ('ug-land-clearing.jpg', 'Excavator clearing a lot'),
+ ('ug-debris.jpg', 'Stumps and debris pulled for hauling'),
+ ('ug-trench-shoring.jpg', 'Shored trench for a deep line'),
+ ('ug-compact-crew.jpg', 'Backfilling a trench with a tracked dumper'),
+ ('ug-roadside-trench.jpg', 'Trench along a road shoulder'),
+ ('ug-pipe-fit.jpg', 'Fitting new pipe in the trench'),
+ ('ug-deep-trench.jpg', 'Deep trench with new green pipe'),
+ ('ug-equipment.jpg', 'Our mini excavators on a residential job'),
+ ('ug-locate-truck.jpg', 'Service truck on a locate, with paint marks on the road'),
+ ('ug-gravel-yard.jpg', 'Gravel brought in for a yard drainage job'),
+ ('ug-yard-trench.jpg', 'Long trench through a side yard'),
+ ('ug-excavator-yard.jpg', 'Excavator working a tight backyard'),
+ ('ug-pipe-trench.jpg', 'New line laid in an open trench'),
+]
+
+# short names for any page slug (used by the symptom picker and related links)
+SHORT = {**{s['slug']: s['short'] for s in SERVICES}, **{u['slug']: u['short'] for u in UG}, 'underground': 'Underground', 'underground-projects': 'Projects'}
