@@ -12,9 +12,9 @@ CON = {
  1: dict(name='Editorial', tone='Dark', blurb='Oversized type, rounded photo cards, pill tags and a moving ticker. An agency-style layout.',
          h1='Sewer backing up? We pick up. 24/7.',
          sub='A family-owned sewer, water line and drain crew from Snohomish. We bring our own excavators and vac truck.'),
- 2: dict(name='Plain and local', tone='Light', blurb='White pages, a black header, a clean split hero and every service one click from the top.',
+ 2: dict(name='Plain and local', tone='Light', blurb='Clean white pages, layered photos, a scroll timeline, stacking equipment cards and a full-screen phone menu.',
          h1='Sewer, Water Line and Drain Repair in Snohomish County',
-         sub='Sewage backing up, a leaking water line or a drain that won’t clear. We fix it with our own excavators and vac truck, and Brandon, the owner, answers 24/7.'),
+         sub='Sewage backing up, a leaking water line or a drain that won’t clear. We fix it with our own excavators and vac truck, and we’re open 24/7.'),
  3: dict(name='Pipeline', tone='Dark', blurb='A green pipe runs down every page and branches into each section.',
          h1='Sewer or water line trouble? We’re up 24/7.',
          sub='Family-owned sewer, water line and drain repair in Snohomish County, with our own excavators and vac truck.'),
@@ -47,7 +47,7 @@ class Page:
     # ---------- section helpers ----------
     def sh(self, title, intro=None, more=None, label=None):
         self.k += 1
-        lbl = f'<span class="lbl">({self.k:02d}) {label or ""}</span>' if label else ''
+        lbl = (f'<span class="lbl">{label}</span>' if self.n == 2 else f'<span class="lbl">({self.k:02d}) {label or ""}</span>') if label else ''
         m = f'<a class="more" href="{more[0]}">{more[1]} {ARROW}</a>' if more else ''
         i = f'<p class="intro">{intro}</p>' if intro else ''
         return f'<div class="sh rv">{lbl}<h2>{title}</h2>{i}{m}</div>'
@@ -84,7 +84,7 @@ class Page:
         mob += '<a href="blog.html">Blog</a>'
         return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="logo" href="index.html"><img src="../img/logo.png" alt="Limitless Plumbing and Sewer home" width="146" height="60"></a>
+<a class="logo" href="index.html"><img src="../img/{'logo-dark.png' if self.n == 2 else 'logo.png'}" alt="Limitless Plumbing and Sewer home" width="146" height="60"></a>
 <nav class="nav" aria-label="Main">{links}</nav>
 {call_btn('pri hcall', PHONE)}
 <details class="menu"><summary aria-label="Menu"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
@@ -108,6 +108,10 @@ class Page:
 <div class="callbar">{call_btn('pri', 'Call')}{text_btn('alt')}</div>
 '''
 
+    def scta(self):
+        if self.n != 2: return ''
+        return f'<div class="scta" aria-label="Call or text us"><span class="sl"><i class="dot" aria-hidden="true"></i>Open 24/7</span>{call_btn("pri", "Call " + PHONE)}{text_btn("alt")}</div>\n'
+
     def flip(self, cur):
         names = [p for p, _ in PAGES]; i = names.index(cur)
         prv, nxt = names[i - 1], names[(i + 1) % len(names)]
@@ -120,7 +124,7 @@ class Page:
     def write(self, fname, title, desc, body, schema=None, bodycls='', todo=''):
         self.k = 0
         html = self.head(title, desc, schema) + f'\n<body class="c{self.n} {bodycls}">\n' + (todo + '\n' if todo else '') + self.header(fname) + \
-            f'<main id="main">\n{body}</main>\n' + self.footer() + self.flip(fname) + '\n<script src="../js/site.js"></script>\n</body></html>\n'
+            f'<main id="main">\n{body}</main>\n' + self.footer() + self.scta() + self.flip(fname) + '\n<script src="../js/site.js"></script>\n</body></html>\n'
         d = os.path.join(OUT, f'c{self.n}'); os.makedirs(d, exist_ok=True)
         open(os.path.join(d, fname), 'w').write(html)
 
@@ -238,13 +242,18 @@ class Page:
 </div></section>
 '''
         if self.n == 2:
-            opts = ''.join(f'<li><a href="{x["slug"]}.html"><b>{x["short"]}</b><span>{x["card"]}</span>{ARROW}</a></li>' for x in SERVICES if x['slug'] != 'main-line-drains') + \
-                f'<li><a href="underground.html"><b>Excavation and drainage</b><span>Water pooling by the house or a yard that stays soggy.</span>{ARROW}</a></li>'
-            return f'''<section class="hero"><div class="wrap">
-<div class="hgrid"><div class="htext"><h1 class="rv">{c["h1"]}</h1><p class="lead rv" style="--d:1">{c["sub"]}</p><div class="rv" style="--d:2">{btns()}</div></div>
-<div class="hph rv" style="--d:1"><img src="../img/excavators.jpg" alt="Two Limitless Plumbing and Sewer excavators parked at a house" fetchpriority="high"></div></div>
-<nav class="hopts rv" style="--d:3" aria-label="Services"><ul>{opts}</ul></nav>
-</div></section>
+            items = [(x['slug'] + '.html', x['short'], x['name'], x['card']) for x in SERVICES] + \
+                [('underground.html', 'Excavation and drainage', 'Limitless Underground Solutions', 'Yard drainage, excavation, hydro vac and land clearing with our own machines.')]
+            pills = ''.join(f'''<li><a href="{h}"><span class="pn">{sh}</span><span class="pop" aria-hidden="true"><b>{nm}</b><span>{cd}</span><span class="go">See how we fix it {ARROW}</span></span></a></li>''' for h, sh, nm, cd in items)
+            return f'''<section class="hero"><div class="wrap hgrid">
+<div class="htext"><h1 class="rv">{c["h1"]}</h1><p class="lead rv" style="--d:1">{c["sub"]}</p><div class="rv" style="--d:2">{btns()}</div>
+<nav class="hsv rv" style="--d:3" aria-label="Services"><ul>{pills}</ul></nav></div>
+<div class="stack" aria-hidden="false">
+<div class="l1 rv" style="--d:1"><img src="../img/excavators.jpg" alt="Two Limitless Plumbing and Sewer excavators parked at a house" fetchpriority="high"></div>
+<div class="l2 rv" style="--d:2"><img src="../img/vactruck.jpg" alt="Limitless vac truck at a job" loading="lazy"></div>
+<div class="l3 rv" style="--d:3"><span class="dot" aria-hidden="true"></span><b>Open 24/7</b><a href="{TEL}">{PHONE}</a></div>
+<div class="l4 rv" style="--d:4"><b>3</b><span>excavators we own</span></div>
+</div></div></section>
 '''
         return f'''<section class="hero"><img src="../img/trench-pipe.jpg" alt="New green sewer pipe laid in a trench beside a house" fetchpriority="high"><i class="pdrop" aria-hidden="true"></i><div class="wrap">
 <h1 class="rv">{c["h1"]}</h1><p class="lead rv" style="--d:1">{c["sub"]}</p><div class="rv" style="--d:2">{btns()}</div></div></section>
@@ -257,12 +266,21 @@ class Page:
                   "openingHours": "Mo-Su 00:00-23:59", "foundingDate": "2017",
                   "areaServed": [c['name'] + ', WA' for c in CITIES] + [n + ', WA' for n in OTHER_CITIES]}
         eq_photos = '<div class="eqph"><div class="ph rv"><img src="../img/excavators.jpg" alt="Two Limitless excavators" loading="lazy"></div><div class="ph rv" style="--d:1"><img src="../img/vactruck.jpg" alt="Limitless vac truck at a job" loading="lazy"></div></div>'
-        mid = self.trust() + \
+        if self.n == 2:
+            cards = [('3', 'Excavators', 'Mini excavators for tight yards and full-size machines for deep sewer and water line digs.', 'excavators.jpg', 'Two Limitless excavators'),
+                     ('1', 'Vac truck', 'Hydro vac digs safely around buried gas, power and water lines, then hauls the spoils away.', 'vactruck.jpg', 'Limitless vac truck at a job'),
+                     ('6', 'Service and dump trucks', 'Four service trucks carry the gear. Two dump trucks haul dirt and debris off your property.', 'ug-equipment.jpg', 'Limitless mini excavators on a residential job')]
+            eq = self.sh('We own the machines.', 'We never wait on a rental yard to start your job.', None, 'Equipment') + '<div class="stk">' + ''.join(
+                f'<article class="sk" style="--i:{i}"><div class="skt"><b data-count="{n}">{n}</b><h3>{t}</h3><p>{d}</p></div><div class="skp"><img src="../img/{img}" alt="{alt}" loading="lazy"></div></article>'
+                for i, (n, t, d, img, alt) in enumerate(cards)) + '</div>'
+        else:
+            eq = self.sh('We own the machines.', 'Three excavators, a vac truck and our own trucks. We never wait on a rental yard to start your job.', None, 'Equipment') + self.counts() + eq_photos
+        mid = ('' if self.n == 2 else self.trust()) + \
             self.sec(self.sh('What’s going on?', 'Pick the one that sounds like your place.', ('services.html', 'All services'), 'Start here') + self.picker(), 'pick') + \
-            self.sec(self.sh('We own the machines.', 'Three excavators, a vac truck and our own trucks. We never wait on a rental yard to start your job.', None, 'Equipment') + self.counts() + eq_photos, 'eq') + \
+            self.sec(eq, 'eq') + \
             self.sec(self.sh('How it works', None, None, 'Process') + self.steps(), 'how') + \
-            self.sec(f'''<div class="bran"><div class="ph rv"><img src="../img/brandon.jpg" alt="Brandon, owner of Limitless Plumbing and Sewer" loading="lazy"></div>
-<div class="rv" style="--d:1">{self.sh("My name is Brandon.", None, None, "Owner")}<p class="lead">I started Limitless in 2017 after 7 years as a plumber. I’ve lived in Snohomish County my whole life. I answer the phone, and I’m on most jobs.</p>
+            self.sec(f'''<div class="bran"><div class="ph rv"><img src="../img/brandon.jpg" alt="Brandon, who started Limitless Plumbing and Sewer" loading="lazy"></div>
+<div class="rv" style="--d:1">{self.sh("Family-owned since 2017.", None, None, "About us")}<p class="lead">Limitless started in 2017 in Snohomish, and we’re still a family-owned crew. Our team answers the phone day or night, and the same people who pick up are the ones who show up to do the work.</p>
 <a class="more" href="about.html">About us {ARROW}</a></div></div>''', 'owner') + \
             self.sec(self.sh('What customers say', None, None, 'Reviews') + self.reviews(), 'reviews') + \
             self.sec(self.sh('From the blog', 'Short answers to what people ask us on the phone.', ('blog.html', 'All posts'), 'Blog') + self.post_cards(), 'blog') + \
@@ -270,7 +288,7 @@ class Page:
         if self.n == 3: mid = self.line(mid)
         body = self.hero() + self.marquee() + mid + self.contact()
         self.write('index.html', 'Sewer, Water Line and Drain Repair in Snohomish, WA | Limitless Plumbing and Sewer',
-                   'Family-owned sewer line, water line and drain repair in Snohomish County. Open 24/7, the owner answers. Call (425) 870-2946.', body, schema, 'home')
+                   'Family-owned sewer line, water line and drain repair in Snohomish County. Open 24/7, our team answers. Call (425) 870-2946.', body, schema, 'home')
 
     def services(self):
         body = self.phero('Sewer, Water Line and Drain Services', 'Start with what you’re seeing. Each page says what it usually means and how we fix it.',
@@ -290,7 +308,7 @@ class Page:
         relh = ''.join(f'<li><a href="{x["slug"]}.html">{x["name"]} {ARROW}</a></li>' for x in rel)
         body = self.phero(s['h1'], s['sub'], s['img'], s['alt'], [('index.html', 'Home'), ('services.html', 'Services'), (None, s['name'])])
         mid = self.sec(f'''<div class="two"><div>{self.sh("Signs to watch for", None, None, "Signs")}<ul class="ticks rv">{signs}</ul></div>
-<aside class="now rv" style="--d:1"><h3>Seeing this right now?</h3><p>Call any time. Brandon picks up.</p>{call_btn()}</aside></div>''', 'signs') + \
+<aside class="now rv" style="--d:1"><h3>Seeing this right now?</h3><p>Call any time. We pick up 24/7.</p>{call_btn()}</aside></div>''', 'signs') + \
             self.sec(self.sh('How we fix it', 'Camera first, so nobody guesses.', None, 'Process') + self.steps(s['fix']), 'how') + \
             self.sec(f'<div class="two"><div>{self.sh("Questions", None, None, "FAQ")}<div class="faq">{faq}</div></div>' +
                      f'<div class="side rv"><div class="mini">{self.counts()}</div><p>We own every machine we bring.</p><p class="fin">Financing is available through Housecall Pro. <a href="financing.html">How it works</a></p></div></div>', 'faqs') + \
@@ -344,7 +362,7 @@ class Page:
         tiles = f'''<div class="tiles"><a class="tile rv" href="{TEL}">{I_PHONE}<b>Call</b><span>{PHONE}</span></a><a class="tile rv" style="--d:1" href="{SMS}">{I_TEXT}<b>Text</b><span>{PHONE}</span></a>
 <a class="tile rv" style="--d:2" href="#call"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4h16v16H4zM4 8l8 5 8-5"/></svg><b>Send the form</b><span>We’ll call you back</span></a></div>'''
         body = f'''<section class="phero cph"><i class="pdrop" aria-hidden="true"></i><div class="wrap"><div class="pt rv"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <span>Contact</span></nav>
-<h1>Contact Limitless Plumbing and Sewer</h1><p class="lead">Open 24/7, every day. Brandon answers.</p></div>{tiles}</div></section>
+<h1>Contact Limitless Plumbing and Sewer</h1><p class="lead">Open 24/7, every day. Our team answers.</p></div>{tiles}</div></section>
 '''
         mid = self.sec(f'<div class="two"><div class="rv">{self.sh("Visit the shop", None, None, "Shop")}<p class="lead">402 Pearl St<br>Snohomish, WA 98290</p><p class="mute">Open 24/7. Call ahead, we’re usually out on a job.</p><h3 style="margin-top:28px">Where we work</h3>{self.city_chips()}</div>{self.map_svg()}</div>', 'local')
         if self.n == 3: mid = self.line(mid)
@@ -374,7 +392,7 @@ class Page:
         others = [x for x in POSTS if x['slug'] != p['slug']]
         body = f'''<article class="article"><i class="pdrop" aria-hidden="true"></i><div class="wrap">
 <header class="ah rv"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> <span aria-hidden="true">/</span> <a href="blog.html">Blog</a></nav>
-<h1>{p["title"]}</h1><p class="lead">{p["dek"]}</p><p class="meta">{p["date"]} · {p["read"]} · By Brandon</p></header>
+<h1>{p["title"]}</h1><p class="lead">{p["dek"]}</p><p class="meta">{p["date"]} · {p["read"]} · By the Limitless team</p></header>
 <div class="aimg rv"><img src="../img/{p["img"]}" alt=""></div>
 <div class="body">{art}
 <aside class="callout"><h3>{s["name"]}</h3><p>{s["card"]} We can help.</p><div class="btns">{call_btn()}<a class="btn alt" href="{s["slug"]}.html"><span>See the service</span>{ARROW}</a></div></aside>
@@ -417,7 +435,7 @@ class Page:
         relh = ''.join(f'<li><a href="{x["slug"]}.html">{x["name"]} {ARROW}</a></li>' for x in sib) + f'<li><a href="underground-projects.html">Projects {ARROW}</a></li>'
         body = self.phero(u['h1'], u['sub'], u['img'], u['alt'], self.ug_crumbs(u['name']), kick=UG_LABEL)
         mid = self.sec(f'''<div class="two"><div>{self.sh(u["do_title"], None, None, "Scope")}<ul class="ticks rv">{dos}</ul>{self.ug_main_note(u["main"])}</div>
-<aside class="now rv" style="--d:1"><h3>Have a job in mind?</h3><p>Call any time. Brandon picks up.</p>{call_btn()}</aside></div>''', 'signs') + \
+<aside class="now rv" style="--d:1"><h3>Have a job in mind?</h3><p>Call any time. We pick up 24/7.</p>{call_btn()}</aside></div>''', 'signs') + \
             self.sec(self.sh('How a job goes', None, None, 'Process') + self.steps(u['fix']), 'how') + \
             self.sec(f'<div class="two"><div>{self.sh("Questions", None, None, "FAQ")}<div class="faq">{faq}</div></div>' +
                      f'<div class="side rv"><div class="mini">{self.counts()}</div><p>We own every machine we bring.</p><p class="fin">Financing is available through Housecall Pro. <a href="financing.html">How it works</a></p></div></div>', 'faqs') + \

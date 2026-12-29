@@ -6,11 +6,11 @@ NAME = 'Limitless Plumbing and Sewer'
 YEAR = 2026
 LICENSE = 'LIMITPS810CL'
 
-TRUST = ['Open 24/7', 'The owner answers', 'Family-owned since 2017', 'Licensed and insured', 'Our own excavators and vac truck']
+TRUST = ['Open 24/7', 'Our team answers', 'Family-owned since 2017', 'Licensed and insured', 'Our own excavators and vac truck']
 
 FLEET = [(3, 'Excavators'), (1, 'Vac truck'), (4, 'Service trucks'), (2, 'Dump trucks')]
 
-STEPS = [('Call', 'Day or night. Brandon picks up.'),
+STEPS = [('Call', 'Day or night, our team picks up.'),
          ('Camera', 'We look inside the line before anyone digs.'),
          ('Plain answer', 'What’s wrong and what it costs, in person.'),
          ('We fix it', 'Our crew, our machines.')]
@@ -47,7 +47,7 @@ SERVICES = [
            ('Dig and repair', 'We dig with our own excavator, fix or replace the pipe, and backfill.')],
       faq=[('What makes a sewer line fail?', 'Roots, old clay or concrete pipe that has cracked, and pipe that has sagged so waste sits in a low spot.'),
            ('Do you have to dig up the whole yard?', 'We dig where the camera shows the problem. Sometimes that’s one hole, sometimes the whole run. You’ll know before we start.'),
-           ('Can you come out at night?', 'Yes. We’re open 24/7 and Brandon answers the phone.'),
+           ('Can you come out at night?', 'Yes. We’re open 24/7, and a real person on our team answers.'),
            ('Do you offer financing?', 'Yes, through Housecall Pro. Ask when you call, or see the financing page.')],
       post='sewer-camera-signs'),
  dict(slug='water-line-repair', name='Water line repair and replacement', short='Water line repair',

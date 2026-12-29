@@ -60,3 +60,13 @@ document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;var a
 var m={service1:'drain-clearing.html',service2:'underground-drainage.html',service3:'sewer-repair.html',service4:'water-line-repair.html',
 service6:'underground-land-clearing.html',service7:'underground-excavation.html',gallery:'underground-projects.html',contactus:'contact.html'};
 var h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();
+// Concept 2: timeline fills as you scroll, and the call bar shows once the hero is out of view
+(function(){if(!document.body.classList.contains('c2'))return;
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var lists=[].slice.call(document.querySelectorAll('.steps')),bar=document.querySelector('.scta'),tick=false;
+function upd(){tick=false;var mid=innerHeight*.6;
+lists.forEach(function(l){var r=l.getBoundingClientRect(),p=Math.max(0,Math.min(1,(mid-r.top)/r.height));if(rm)p=1;l.style.setProperty('--p',p.toFixed(3));
+[].forEach.call(l.children,function(li){li.classList.toggle('on',rm||li.getBoundingClientRect().top+24<mid)})});
+if(bar){var c=document.querySelector('.contact');var nearEnd=c&&c.getBoundingClientRect().top<innerHeight;bar.classList.toggle('show',scrollY>520&&!nearEnd)}}
+function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
+addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();})();
