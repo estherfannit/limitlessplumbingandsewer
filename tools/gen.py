@@ -151,8 +151,17 @@ class Page:
     def counts(self):
         return '<ul class="counts">' + ''.join(f'<li class="rv" style="--d:{i}"><b data-count="{n}">{n}</b><span>{l}</span></li>' for i, (n, l) in enumerate(FLEET)) + '</ul>'
 
-    def steps(self, items=STEPS):
-        return '<ol class="steps">' + ''.join(f'<li class="rv" style="--d:{i}"><i>{i + 1}</i><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(items)) + '</ol>'
+    HOWPOOL = [('brandon-trench.jpg', 'Limitless crew working in a sewer line trench'), ('trench-pipe.jpg', 'New green sewer pipe laid in a trench'),
+               ('sewer-dig.jpg', 'Sewer line dig in progress'), ('ug-pipe-crew.jpg', 'Crew setting a cleanout in an open trench'), ('ug-compact-crew.jpg', 'Crew backfilling a trench')]
+
+    def howimg(self, avoid, i):
+        pool = [x for x in self.HOWPOOL if x[0] != avoid]
+        return pool[i % len(pool)]
+
+    def steps(self, items=STEPS, img='brandon-trench.jpg', alt='Limitless crew working in a sewer line trench'):
+        ol = '<ol class="steps">' + ''.join(f'<li class="rv" style="--d:{i}"><i>{i + 1}</i><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(items)) + '</ol>'
+        if self.n != 2: return ol
+        return f'<div class="howg">{ol}<div class="howph ph rv" style="--d:1"><img src="../img/{img}" alt="{alt}" loading="lazy"></div></div>'
 
     def reviews(self):
         figs = ''.join(f'<figure class="rev rv" style="--d:{i}"><blockquote>“{q}”</blockquote><figcaption><b>{w}</b>{" · " + j if j else ""}</figcaption></figure>' for i, (q, w, j) in enumerate(REVIEWS))
@@ -246,14 +255,9 @@ class Page:
                 [('underground.html', 'Excavation and drainage', 'Limitless Underground Solutions', 'Yard drainage, excavation, hydro vac and land clearing with our own machines.')]
             pills = ''.join(f'''<li><a href="{h}"><span class="pn">{sh}</span><span class="pop" aria-hidden="true"><b>{nm}</b><span>{cd}</span><span class="go">See how we fix it {ARROW}</span></span></a></li>''' for h, sh, nm, cd in items)
             return f'''<section class="hero"><div class="wrap hgrid">
-<div class="htext"><h1 class="rv">{c["h1"]}</h1><p class="lead rv" style="--d:1">{c["sub"]}</p><div class="rv" style="--d:2">{btns()}</div>
-<nav class="hsv rv" style="--d:3" aria-label="Services"><ul>{pills}</ul></nav></div>
-<div class="stack" aria-hidden="false">
-<div class="l1 rv" style="--d:1"><img src="../img/excavators.jpg" alt="Two Limitless Plumbing and Sewer excavators parked at a house" fetchpriority="high"></div>
-<div class="l2 rv" style="--d:2"><img src="../img/vactruck.jpg" alt="Limitless vac truck at a job" loading="lazy"></div>
-<div class="l3 rv" style="--d:3"><span class="dot" aria-hidden="true"></span><b>Open 24/7</b><a href="{TEL}">{PHONE}</a></div>
-<div class="l4 rv" style="--d:4"><b>3</b><span>excavators we own</span></div>
-</div></div></section>
+<div class="htext"><h1 class="rv">{c["h1"]}</h1><p class="lead rv" style="--d:1">{c["sub"]}</p><div class="rv" style="--d:2">{btns()}</div></div>
+<div class="stack"><div class="l1 rv" style="--d:1"><img src="../img/excavators.jpg" alt="Two Limitless Plumbing and Sewer excavators parked at a house" fetchpriority="high"></div></div></div>
+<div class="wrap"><nav class="hsv rv" style="--d:3" aria-label="Services"><ul>{pills}</ul></nav></div></section>
 '''
         return f'''<section class="hero"><img src="../img/trench-pipe.jpg" alt="New green sewer pipe laid in a trench beside a house" fetchpriority="high"><i class="pdrop" aria-hidden="true"></i><div class="wrap">
 <h1 class="rv">{c["h1"]}</h1><p class="lead rv" style="--d:1">{c["sub"]}</p><div class="rv" style="--d:2">{btns()}</div></div></section>
@@ -309,7 +313,7 @@ class Page:
         body = self.phero(s['h1'], s['sub'], s['img'], s['alt'], [('index.html', 'Home'), ('services.html', 'Services'), (None, s['name'])])
         mid = self.sec(f'''<div class="two"><div>{self.sh("Signs to watch for", None, None, "Signs")}<ul class="ticks rv">{signs}</ul></div>
 <aside class="now rv" style="--d:1"><h3>Seeing this right now?</h3><p>Call any time. We pick up 24/7.</p>{call_btn()}</aside></div>''', 'signs') + \
-            self.sec(self.sh('How we fix it', 'Camera first, so nobody guesses.', None, 'Process') + self.steps(s['fix']), 'how') + \
+            self.sec(self.sh('How we fix it', 'Camera first, so nobody guesses.', None, 'Process') + self.steps(s['fix'], *self.howimg(s['img'], SERVICES.index(s) + 1)), 'how') + \
             self.sec(f'<div class="two"><div>{self.sh("Questions", None, None, "FAQ")}<div class="faq">{faq}</div></div>' +
                      f'<div class="side rv"><div class="mini">{self.counts()}</div><p>We own every machine we bring.</p><p class="fin">Financing is available through Housecall Pro. <a href="financing.html">How it works</a></p></div></div>', 'faqs') + \
             self.sec(self.sh('Read more', None, None, 'Related') + f'<div class="rel">{self.post_cards([p])}<ul class="rlinks rv">{relh}</ul></div>', 'related')
@@ -436,7 +440,7 @@ class Page:
         body = self.phero(u['h1'], u['sub'], u['img'], u['alt'], self.ug_crumbs(u['name']), kick=UG_LABEL)
         mid = self.sec(f'''<div class="two"><div>{self.sh(u["do_title"], None, None, "Scope")}<ul class="ticks rv">{dos}</ul>{self.ug_main_note(u["main"])}</div>
 <aside class="now rv" style="--d:1"><h3>Have a job in mind?</h3><p>Call any time. We pick up 24/7.</p>{call_btn()}</aside></div>''', 'signs') + \
-            self.sec(self.sh('How a job goes', None, None, 'Process') + self.steps(u['fix']), 'how') + \
+            self.sec(self.sh('How a job goes', None, None, 'Process') + self.steps(u['fix'], *self.howimg(u['img'], UG.index(u) + 2)), 'how') + \
             self.sec(f'<div class="two"><div>{self.sh("Questions", None, None, "FAQ")}<div class="faq">{faq}</div></div>' +
                      f'<div class="side rv"><div class="mini">{self.counts()}</div><p>We own every machine we bring.</p><p class="fin">Financing is available through Housecall Pro. <a href="financing.html">How it works</a></p></div></div>', 'faqs') + \
             self.sec(self.sh('More from Underground', None, ('underground.html', 'Overview'), 'Related') + f'<div class="rel">{self.gallery([g for g in UG_PROJECTS if g[0] != u["img"]][:2])}<ul class="rlinks rv">{relh}</ul></div>', 'related')
@@ -467,14 +471,14 @@ class Page:
 
 def cover():
     tiles = ''.join(f'''<a class="tile" href="c{k}/index.html"><span class="shot"><img src="img/shot-c{k}.jpg" alt="Concept {k} homepage"></span>
-<span class="in"><span class="no">Concept {k} · {c["tone"]}</span><b>{c["name"]}</b><span>{c["blurb"]}</span><span class="go">Open concept {k} →</span></span></a>''' for k, c in CON.items())
+<span class="in"><span class="no">Concept {k}</span><b>{c["name"]}</b><span class="go">Open concept {k} →</span></span></a>''' for k, c in CON.items())
     html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Limitless Plumbing and Sewer · Website concepts</title><meta name="description" content="Three website concepts for Limitless Plumbing and Sewer, each with a full set of pages.">
 <meta name="claude:search" content="Three clickable website concepts for Limitless Plumbing and Sewer: home, services, service areas, about, contact and blog.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="css/cover.css"></head><body>
 <main class="wrap"><img class="lg" src="img/logo.png" alt="Limitless Plumbing and Sewer" width="170" height="70">
-<h1>Website concepts</h1><p class="lead">Three directions for the new site. Each one is a full clickable site: home, services, service areas, about, contact and blog. Use the bar in the bottom corner to switch concepts on any page.</p>
+<h1>Website concepts</h1><p class="lead">Three directions for the new site. Each one is a fully clickable site. Use the bar in the bottom corner to switch concepts on any page.</p>
 <div class="grid">{tiles}</div>
 </main></body></html>'''
     open(os.path.join(OUT, 'index.html'), 'w').write(html)
