@@ -249,7 +249,7 @@ class Page:
         c = self.c
         if self.n == 1:
             return f'''<section class="hero"><div class="hbox">
-<img src="../img/p-sewer-job-alley.jpg" alt="Limitless service truck and excavator at a residential sewer job" fetchpriority="high">
+<img src="../img/trench-excavator.jpg" alt="Limitless excavator digging a sewer line trench beside a house" fetchpriority="high">
 <div class="hin"><h1 class="rv">{c["h1"]}</h1><p class="lead rv" style="--d:1">{c["sub"]}</p><div class="rv" style="--d:2">{btns()}</div></div>
 </div></section>
 '''
