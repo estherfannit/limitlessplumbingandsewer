@@ -256,13 +256,13 @@ class Page:
         if self.n == 2:
             items = [(x['slug'] + '.html', x['short'], x['name'], x['card']) for x in SERVICES] + \
                 [('underground.html', 'Excavation and drainage', 'Limitless Underground Solutions', 'Yard drainage, excavation, hydro vac and land clearing with our own machines.')]
-            pills = ''.join(f'''<li><a href="{h}"><span class="pn">{sh}</span><span class="pop" aria-hidden="true"><b>{nm}</b><span>{cd}</span><span class="go">See how we fix it {ARROW}</span></span></a></li>''' for h, sh, nm, cd in items)
+            pills = ''.join(f'''<li><a href="{h}"><span class="pn">{sh}</span></a></li>''' for h, sh, nm, cd in items)
             return f'''<section class="hero"><div class="wrap hgrid">
 <div class="htext"><h1 class="rv">{c["h1"]}</h1><p class="lead rv" style="--d:1">{c["sub"]}</p><div class="rv" style="--d:2">{btns()}</div></div>
 <div class="hform rv" style="--d:1">{self.form('Tell us what’s going on', 'form')}</div></div>
 <div class="wrap"><nav class="hsv rv" style="--d:3" aria-label="Services"><ul>{pills}</ul></nav></div></section>
 '''
-        return f'''<section class="hero"><img src="../img/p-crew-waterfront.jpg" alt="Limitless crew, service truck and vac truck at a street job" fetchpriority="high"><i class="pdrop" aria-hidden="true"></i><div class="wrap">
+        return f'''<section class="hero"><img src="../img/trench-pipe.jpg" alt="New green sewer pipe laid in a trench beside a house" fetchpriority="high"><i class="pdrop" aria-hidden="true"></i><div class="wrap">
 <h1 class="rv">{c["h1"]}</h1><p class="lead rv" style="--d:1">{c["sub"]}</p><div class="rv" style="--d:2">{btns()}</div></div></section>
 '''
 
