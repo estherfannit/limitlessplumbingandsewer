@@ -249,7 +249,7 @@ class Page:
         c = self.c
         if self.n == 1:
             return f'''<section class="hero"><div class="hbox">
-<img src="../img/trench-excavator.jpg" alt="Limitless excavator digging a sewer line trench beside a house" fetchpriority="high">
+<img src="../img/p-excavator-waterfront.jpg" alt="Limitless excavator at a street sewer job above the water" fetchpriority="high">
 <div class="hin"><h1 class="rv">{c["h1"]}</h1><p class="lead rv" style="--d:1">{c["sub"]}</p><div class="rv" style="--d:2">{btns()}</div></div>
 </div></section>
 '''
@@ -262,7 +262,7 @@ class Page:
 <div class="hform rv" style="--d:1">{self.form('Tell us what’s going on', 'form')}</div></div>
 <div class="wrap"><nav class="hsv rv" style="--d:3" aria-label="Services"><ul>{pills}</ul></nav></div></section>
 '''
-        return f'''<section class="hero"><img src="../img/trench-pipe.jpg" alt="New green sewer pipe laid in a trench beside a house" fetchpriority="high"><i class="pdrop" aria-hidden="true"></i><div class="wrap">
+        return f'''<section class="hero"><img src="../img/p-crew-waterfront.jpg" alt="Limitless crew, service truck and vac truck at a street job" fetchpriority="high"><i class="pdrop" aria-hidden="true"></i><div class="wrap">
 <h1 class="rv">{c["h1"]}</h1><p class="lead rv" style="--d:1">{c["sub"]}</p><div class="rv" style="--d:2">{btns()}</div></div></section>
 '''
 
@@ -272,11 +272,11 @@ class Page:
                   "address": {"@type": "PostalAddress", "streetAddress": "402 Pearl St", "addressLocality": "Snohomish", "addressRegion": "WA", "postalCode": "98290"},
                   "openingHours": "Mo-Su 00:00-23:59", "foundingDate": "2017",
                   "areaServed": [c['name'] + ', WA' for c in CITIES] + [n + ', WA' for n in OTHER_CITIES]}
-        eq_photos = '<div class="eqph"><div class="ph rv"><img src="../img/excavators.jpg" alt="Two Limitless excavators" loading="lazy"></div><div class="ph rv" style="--d:1"><img src="../img/vactruck.jpg" alt="Limitless vac truck at a job" loading="lazy"></div></div>'
+        eq_photos = '<div class="eqph"><div class="ph rv"><img src="../img/p-two-excavators.jpg" alt="Two Limitless excavators at a finished driveway" loading="lazy"></div><div class="ph rv" style="--d:1"><img src="../img/p-fleet-trucks.jpg" alt="Limitless service truck and vac truck at a job" loading="lazy"></div></div>'
         if self.n == 2:
-            cards = [('3', 'Excavators', 'Mini excavators for tight yards and full-size machines for deep sewer and water line digs.', 'excavators.jpg', 'Two Limitless excavators'),
-                     ('1', 'Vac truck', 'Hydro vac digs safely around buried gas, power and water lines, then hauls the spoils away.', 'vactruck.jpg', 'Limitless vac truck at a job'),
-                     ('6', 'Service and dump trucks', 'Four service trucks carry the gear. Two dump trucks haul dirt and debris off your property.', 'ug-equipment.jpg', 'Limitless mini excavators on a residential job')]
+            cards = [('3', 'Excavators', 'Mini excavators for tight yards and full-size machines for deep sewer and water line digs.', 'p-two-excavators.jpg', 'Two Limitless excavators at a finished driveway'),
+                     ('1', 'Vac truck', 'Hydro vac digs safely around buried gas, power and water lines, then hauls the spoils away.', 'p-hydro-vac.jpg', 'Limitless hydro vac truck at a dig'),
+                     ('6', 'Service and dump trucks', 'Four service trucks carry the gear. Two dump trucks haul dirt and debris off your property.', 'p-fleet-sunset.jpg', 'The Limitless fleet lined up at the yard at sunset')]
             eq = self.sh('We own the machines.', (None if self.n == 2 else 'We never wait on a rental yard to start your job.'), None, 'Equipment') + '<div class="stk">' + ''.join(
                 f'<article class="sk" style="--i:{i}"><div class="skt"><b data-count="{n}">{n}</b><h3>{t}</h3><p>{d}</p></div><div class="skp"><img src="../img/{img}" alt="{alt}" loading="lazy"></div></article>'
                 for i, (n, t, d, img, alt) in enumerate(cards)) + '</div>'
@@ -299,7 +299,7 @@ class Page:
 
     def services(self):
         body = self.phero('Sewer, Water Line and Drain Services', 'Start with what you’re seeing. Each page says what it usually means and how we fix it.',
-                          'trench-excavator.jpg', 'Limitless excavator at a sewer trench', [('index.html', 'Home'), (None, 'Services')])
+                          'p-sewer-job-alley.jpg', 'Limitless service truck and excavator at a sewer job', [('index.html', 'Home'), (None, 'Services')])
         mid = self.sec(self.sh('Pick a service', None, None, 'Services') + self.service_cards(), 'svcs') + \
             self.sec(self.sh('Not sure what it is?', 'Call and describe it. We’ll tell you what it sounds like and come take a look.') + btns(), 'unsure')
         if self.n == 3: mid = self.line(mid)
@@ -329,7 +329,7 @@ class Page:
         near = ''.join(f'<li><a href="{x["slug"]}.html">{x["name"]}</a></li>' for x in others)
         h1 = f'Sewer, Water Line and Drain Repair in {c["name"]}, WA'
         sub = f'{c["dist"]} Open 24/7 for sewer backups, water line leaks and clogged drains in {c["name"]}.'
-        img = {'snohomish': 'excavators.jpg', 'monroe': 'sewer-dig.jpg', 'everett': 'trench-pipe.jpg', 'lynnwood': 'vactruck.jpg'}[c['slug']]
+        img = {'snohomish': 'p-excavator-trailer.jpg', 'monroe': 'p-front-yard-trench.jpg', 'everett': 'p-waterfront-barricades.jpg', 'lynnwood': 'p-dump-truck.jpg'}[c['slug']]
         body = self.phero(h1, sub, img, f'Limitless crew on a job near {c["name"]}', [('index.html', 'Home'), ('areas.html', 'Service areas'), (None, c['name'])])
         mid = self.sec(self.sh(f'What we do in {c["name"]}', None, None, 'Services') + self.service_cards(), 'svcs') + \
             self.sec(f'<div class="two"><div class="rv">{self.sh("Local to " + c["name"], None, None, "Local")}<p class="lead">{c["local"]}</p></div>{self.map_svg(c["name"])}</div>', 'local') + \
@@ -342,7 +342,7 @@ class Page:
 
     def areas(self):
         body = self.phero('Service Areas in Snohomish County and North King County', 'Our shop is at 402 Pearl St in Snohomish. We’re open 24/7 everywhere we work.',
-                          'excavators.jpg', 'Limitless excavators at a house', [('index.html', 'Home'), (None, 'Service areas')])
+                          'p-aerial-overview.jpg', 'Drone view of a Limitless water line job', [('index.html', 'Home'), (None, 'Service areas')])
         mid = self.sec(f'<div class="two"><div>{self.sh("Where we work", None, None, "Areas")}{self.city_chips()}</div>{self.map_svg()}</div>', 'local')
         if self.n == 3: mid = self.line(mid)
         self.write('areas.html', 'Service Areas: Snohomish, Monroe, Everett, Lynnwood | Limitless Plumbing and Sewer',
@@ -359,7 +359,7 @@ class Page:
 <p><a href="underground.html">Limitless Underground Solutions</a> is our excavation and drainage side. Same crew, same phone number.</p></div>
 <ul class="facts2 rv" style="--d:1">{facts}</ul></div>''', 'story') + \
             self.sec(self.sh('Our equipment', 'We own it, we run it, we maintain it.', None, 'Equipment') + self.counts() +
-                     '<div class="gal"><div class="ph rv"><img src="../img/excavators.jpg" alt="Two Limitless excavators" loading="lazy"></div><div class="ph rv" style="--d:1"><img src="../img/vactruck.jpg" alt="Limitless vac truck" loading="lazy"></div><div class="ph rv" style="--d:2"><img src="../img/trench-excavator.jpg" alt="Excavator at a trench" loading="lazy"></div></div>', 'eq') + \
+                     '<div class="gal"><div class="ph rv"><img src="../img/p-fleet-sunset.jpg" alt="The Limitless fleet at the yard" loading="lazy"></div><div class="ph rv" style="--d:1"><img src="../img/p-hydro-vac.jpg" alt="Limitless vac truck" loading="lazy"></div><div class="ph rv" style="--d:2"><img src="../img/p-two-excavators.jpg" alt="Two Limitless excavators at a finished driveway" loading="lazy"></div></div>', 'eq') + \
             self.sec(self.sh('What customers say', None, None, 'Reviews') + self.reviews(), 'reviews')
         if self.n == 3: mid = self.line(mid)
         self.write('about.html', 'About Brandon and Limitless Plumbing and Sewer | Snohomish, WA',
@@ -379,7 +379,7 @@ class Page:
 
     def financing(self):
         body = self.phero('Financing for Sewer and Water Line Work', 'A sewer or water line job can come out of nowhere. You can apply for financing through Housecall Pro.',
-                          'trench-pipe.jpg', 'New sewer pipe in a trench', [('index.html', 'Home'), (None, 'Financing')])
+                          'p-yard-restored.jpg', 'Front yard restored after a sewer replacement', [('index.html', 'Home'), (None, 'Financing')])
         mid = self.sec(f'''<div class="two"><div class="rv">{self.sh("How it works", None, None, "Financing")}
 <ol class="ol"><li>We give you an estimate in person.</li><li>Ask about financing and we send the Housecall Pro link.</li><li>You apply. You’ll see the terms before you agree to anything.</li></ol></div>
 <aside class="now rv" style="--d:1"><h3>Ready to apply?</h3><p>Apply through Housecall Pro, the system we use for estimates and invoices.</p><a class="btn pri" href="#">Apply through Housecall Pro {ARROW}</a></aside></div>''', 'fin')
@@ -388,7 +388,7 @@ class Page:
 
     def blog(self):
         body = self.phero('Sewer and Drain Tips from the Job Site', 'Short answers to the questions people ask us on the phone.',
-                          'sewer-dig.jpg', 'Sewer line dig', [('index.html', 'Home'), (None, 'Blog')])
+                          'p-trench-gravel.jpg', 'Sewer trench with gravel bedding', [('index.html', 'Home'), (None, 'Blog')])
         mid = self.sec(self.sh('Latest posts', None, None, 'Posts') + self.post_cards(), 'blog')
         if self.n == 3: mid = self.line(mid)
         self.write('blog.html', 'Blog: Sewer, Water Line and Drain Tips | Limitless Plumbing and Sewer', 'Plain answers about sewer lines, water line leaks and drain clearing from a Snohomish crew.', body + mid + self.contact(), bodycls='inner')
