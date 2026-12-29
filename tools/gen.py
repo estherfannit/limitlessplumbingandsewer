@@ -249,7 +249,7 @@ class Page:
         c = self.c
         if self.n == 1:
             return f'''<section class="hero"><div class="hbox">
-<img src="../img/p-excavator-waterfront.jpg" alt="Limitless excavator at a street sewer job above the water" fetchpriority="high">
+<img src="../img/p-sewer-job-alley.jpg" alt="Limitless service truck and excavator at a residential sewer job" fetchpriority="high">
 <div class="hin"><h1 class="rv">{c["h1"]}</h1><p class="lead rv" style="--d:1">{c["sub"]}</p><div class="rv" style="--d:2">{btns()}</div></div>
 </div></section>
 '''
@@ -299,7 +299,7 @@ class Page:
 
     def services(self):
         body = self.phero('Sewer, Water Line and Drain Services', 'Start with what you’re seeing. Each page says what it usually means and how we fix it.',
-                          'p-sewer-job-alley.jpg', 'Limitless service truck and excavator at a sewer job', [('index.html', 'Home'), (None, 'Services')])
+                          'p-boom-sewer-trench.jpg', 'Limitless excavator over a sewer trench with new pipe', [('index.html', 'Home'), (None, 'Services')])
         mid = self.sec(self.sh('Pick a service', None, None, 'Services') + self.service_cards(), 'svcs') + \
             self.sec(self.sh('Not sure what it is?', 'Call and describe it. We’ll tell you what it sounds like and come take a look.') + btns(), 'unsure')
         if self.n == 3: mid = self.line(mid)
