@@ -160,8 +160,7 @@ class Page:
 
     def steps(self, items=STEPS, img='brandon-trench.jpg', alt='Limitless crew working in a sewer line trench'):
         ol = '<ol class="steps">' + ''.join(f'<li class="rv" style="--d:{i}"><i>{i + 1}</i><h3>{t}</h3><p>{d}</p></li>' for i, (t, d) in enumerate(items)) + '</ol>'
-        if self.n != 2: return ol
-        return f'<div class="howg">{ol}<div class="howph ph rv" style="--d:1"><img src="../img/{img}" alt="{alt}" loading="lazy"></div></div>'
+        return ol
 
     def reviews(self):
         figs = ''.join(f'<figure class="rev rv" style="--d:{i}"><blockquote>“{q}”</blockquote><figcaption><b>{w}</b>{" · " + j if j else ""}</figcaption></figure>' for i, (q, w, j) in enumerate(REVIEWS))
@@ -220,15 +219,19 @@ class Page:
         return f'''<section class="sec contact" id="call"><i class="elbow" aria-hidden="true"></i><div class="wrap ct">
 <div class="ct-l rv"><h2>{t}</h2><p class="intro">Or text us, or send the form. It comes straight to us, day or night.</p>
 {btns()}<ul class="facts"><li>Open 24/7</li><li>402 Pearl St, Snohomish</li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li></ul></div>
-<form class="form rv" data-form><h3>Send us the details</h3>
+{self.form()}
+
+</div></section>
+'''
+
+    def form(self, title='Send us the details', cls='form rv'):
+        return f'''<form class="{cls}" data-form><h3>{title}</h3>
 <label>Name<input name="name" autocomplete="name" required></label>
 <label>Phone<input name="phone" type="tel" autocomplete="tel" required></label>
 <label>Email<input name="email" type="email" autocomplete="email"></label>
 <label>Address or city<input name="address" autocomplete="street-address"></label>
 <label class="full">What’s going on?<textarea name="details" rows="3" placeholder="Example: sewage backing up in the basement floor drain"></textarea></label>
-<button class="btn pri full" type="submit"><span>Send</span>{ARROW}</button><p class="sent full" role="status"></p></form>
-</div></section>
-'''
+<button class="btn pri full" type="submit"><span>Send</span>{ARROW}</button><p class="sent full" role="status"></p></form>'''
 
     def phero(self, h1, sub, img, alt, crumbs, extra='', kick=''):
         cr = ' <span aria-hidden="true">/</span> '.join(f'<a href="{h}">{t}</a>' if h else f'<span>{t}</span>' for h, t in crumbs)
@@ -256,7 +259,7 @@ class Page:
             pills = ''.join(f'''<li><a href="{h}"><span class="pn">{sh}</span><span class="pop" aria-hidden="true"><b>{nm}</b><span>{cd}</span><span class="go">See how we fix it {ARROW}</span></span></a></li>''' for h, sh, nm, cd in items)
             return f'''<section class="hero"><div class="wrap hgrid">
 <div class="htext"><h1 class="rv">{c["h1"]}</h1><p class="lead rv" style="--d:1">{c["sub"]}</p><div class="rv" style="--d:2">{btns()}</div></div>
-<div class="stack"><div class="l1 rv" style="--d:1"><img src="../img/excavators.jpg" alt="Two Limitless Plumbing and Sewer excavators parked at a house" fetchpriority="high"></div></div></div>
+<div class="hform rv" style="--d:1">{self.form('Tell us what’s going on', 'form')}</div></div>
 <div class="wrap"><nav class="hsv rv" style="--d:3" aria-label="Services"><ul>{pills}</ul></nav></div></section>
 '''
         return f'''<section class="hero"><img src="../img/trench-pipe.jpg" alt="New green sewer pipe laid in a trench beside a house" fetchpriority="high"><i class="pdrop" aria-hidden="true"></i><div class="wrap">
@@ -274,21 +277,21 @@ class Page:
             cards = [('3', 'Excavators', 'Mini excavators for tight yards and full-size machines for deep sewer and water line digs.', 'excavators.jpg', 'Two Limitless excavators'),
                      ('1', 'Vac truck', 'Hydro vac digs safely around buried gas, power and water lines, then hauls the spoils away.', 'vactruck.jpg', 'Limitless vac truck at a job'),
                      ('6', 'Service and dump trucks', 'Four service trucks carry the gear. Two dump trucks haul dirt and debris off your property.', 'ug-equipment.jpg', 'Limitless mini excavators on a residential job')]
-            eq = self.sh('We own the machines.', 'We never wait on a rental yard to start your job.', None, 'Equipment') + '<div class="stk">' + ''.join(
+            eq = self.sh('We own the machines.', (None if self.n == 2 else 'We never wait on a rental yard to start your job.'), None, 'Equipment') + '<div class="stk">' + ''.join(
                 f'<article class="sk" style="--i:{i}"><div class="skt"><b data-count="{n}">{n}</b><h3>{t}</h3><p>{d}</p></div><div class="skp"><img src="../img/{img}" alt="{alt}" loading="lazy"></div></article>'
                 for i, (n, t, d, img, alt) in enumerate(cards)) + '</div>'
         else:
             eq = self.sh('We own the machines.', 'Three excavators, a vac truck and our own trucks. We never wait on a rental yard to start your job.', None, 'Equipment') + self.counts() + eq_photos
         mid = ('' if self.n == 2 else self.trust()) + \
-            self.sec(self.sh('What’s going on?', 'Pick the one that sounds like your place.', ('services.html', 'All services'), 'Start here') + self.picker(), 'pick') + \
+            self.sec(self.sh('What’s going on?', (None if self.n == 2 else 'Pick the one that sounds like your place.'), ('services.html', 'All services'), 'Start here') + self.picker(), 'pick') + \
             self.sec(eq, 'eq') + \
             self.sec(self.sh('How it works', None, None, 'Process') + self.steps(), 'how') + \
             self.sec(f'''<div class="bran"><div class="ph rv"><img src="../img/brandon.jpg" alt="Brandon, who started Limitless Plumbing and Sewer" loading="lazy"></div>
 <div class="rv" style="--d:1">{self.sh("Family-owned since 2017.", None, None, "About us")}<p class="lead">Limitless started in 2017 in Snohomish, and we’re still a family-owned crew. Our team answers the phone day or night, and the same people who pick up are the ones who show up to do the work.</p>
 <a class="more" href="about.html">About us {ARROW}</a></div></div>''', 'owner') + \
             self.sec(self.sh('What customers say', None, None, 'Reviews') + self.reviews(), 'reviews') + \
-            self.sec(self.sh('From the blog', 'Short answers to what people ask us on the phone.', ('blog.html', 'All posts'), 'Blog') + self.post_cards(), 'blog') + \
-            self.sec(self.sh('Where we work', 'Out of our shop at 402 Pearl St, Snohomish. All of Snohomish County and north King County.', ('areas.html', 'Service areas'), 'Areas') + self.city_chips(), 'areas')
+            self.sec(self.sh('From the blog', (None if self.n == 2 else 'Short answers to what people ask us on the phone.'), ('blog.html', 'All posts'), 'Blog') + self.post_cards(), 'blog') + \
+            self.sec(self.sh('Where we work', (None if self.n == 2 else 'Out of our shop at 402 Pearl St, Snohomish. All of Snohomish County and north King County.'), ('areas.html', 'Service areas'), 'Areas') + self.city_chips(), 'areas')
         if self.n == 3: mid = self.line(mid)
         body = self.hero() + self.marquee() + mid + self.contact()
         self.write('index.html', 'Sewer, Water Line and Drain Repair in Snohomish, WA | Limitless Plumbing and Sewer',
